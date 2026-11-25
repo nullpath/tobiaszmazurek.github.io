@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simply Signals — Tobiasz Mazurek</title>
-<meta name="description" content="Simply Signals — silnie typowany, zero-alokacyjny system komunikacji między systemami gry w Unity, budowany przez Tobiasza Mazurka.">
+<title>Simply Signals - Tobiasz Mazurek</title>
+<meta name="description" content="Simply Signals - silnie typowany, zero-alokacyjny system komunikacji między systemami gry w Unity, budowany przez Tobiasza Mazurka.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=3">
+<link rel="stylesheet" href="../../styles.css?v=58">
 </head>
 <body>
 
@@ -49,8 +49,8 @@
     </div>
     <div class="filmstrip">
       <button type="button" class="active"><img src="../../images/simply-signals-1.jpg" alt="Struktura projektu Unity z folderem SimplySignals w Plugins"></button>
-      <button type="button"><img src="../../images/simply-signals-2.jpg" alt="Simply Signals — widok w inspektorze Unity"></button>
-      <button type="button"><img src="../../images/simply-signals-3.jpg" alt="Simply Signals — zrzut ekranu 3"></button>
+      <button type="button"><img src="../../images/simply-signals-2.jpg" alt="Simply Signals - widok w inspektorze Unity"></button>
+      <button type="button"><img src="../../images/simply-signals-3.jpg" alt="Simply Signals - zrzut ekranu 3"></button>
     </div>
   </div>
 </section>
@@ -58,18 +58,21 @@
 <section class="project-body">
   <div class="shell project-layout">
     <div class="project-copy">
-      <p class="eyebrow" data-i18n="card-eyebrow-8">Narzędzia / Systemy · Unity</p>
+      <p class="eyebrow" data-i18n="type-tool">Narzędzie Unity</p>
       <h1>Simply Signals</h1>
-      <p class="tagline" data-i18n="card-teaser-8">Zero-alokacyjny system komunikacji między systemami gry.</p>
-      <p class="lead" data-i18n="p8-p">W rosnącym projekcie Unity systemy zaczynają się nawzajem potrzebować — referencje między managerami, singletony, ręcznie pisane interfejsy. Z czasem trudno się połapać, kto z kim rozmawia.</p>
-      <p data-i18n="p8-p-split">Simply Signals pozwala systemom komunikować się przez generowane, silnie typowane API — bez bezpośrednich referencji i bez alokacji przy wysyłaniu. Jedno wywołanie, <code>Signals.Send(...)</code>, i dane trafiają dokładnie tam, gdzie trzeba, niezależnie od assembly.</p>
-      <ul data-i18n="p8-detail">
-        <li><strong>Podział pracy: Source Generator + Cecil</strong>Roslyn generuje publiczne API i wewnętrzny stan (rejestrowanie/wyrejestrowywanie), a Cecil robi wyłącznie jedną rzecz — wstrzykuje wywołania rejestracji w <code>Awake</code>/<code>OnDestroy</code>. Każde narzędzie robi to, w czym jest najlepsze.</li>
-        <li><strong>Okno edytorowe zamiast ręcznych interfejsów</strong>Sygnały deklaruje się przez dedykowane okno, nie pisząc interfejsów ręcznie. Kolizje nazw między różnymi fasadami są blokowane już w momencie próby dodania, nie wykrywane później w generatorze.</li>
-        <li><strong>Tryby łączenia bez DynamicInvoke</strong>Zwykły multicast dla <code>void</code>, a dla wartości zwracanych — tryby None/All/Any z przeciążeniami po liczbie argumentów, zamiast kosztownej refleksji w runtime.</li>
-        <li><strong>Zasada bezpieczeństwa Weavera</strong>Jeśli Cecil miałby generować pętlę albo rozgałęzienie — to sygnał, że logika powinna trafić do zwykłej metody C#. W planach: wizualny graf zależności pokazujący na żywo, kto z kim rozmawia w danym momencie gry.</li>
-      </ul>
-      <div class="tags"><span>Source Generators</span><span>IL Weaving</span><span>Cecil</span><span>Zero-Allocation</span></div>
+      <p class="tagline" data-i18n="card-teaser-8">Biblioteka do komunikacji między systemami gry w Unity.</p>
+      <section class="project-section">
+        <h2 data-i18n="section-about">O projekcie</h2>
+        <p data-i18n="p8-about">W rosnącym projekcie Unity systemy zaczynają od siebie zależeć - przez referencje między managerami, singletony i ręcznie pisane interfejsy. Simply Signals zastępuje je jednym, silnie typowanym API do komunikacji, bez bezpośrednich referencji i bez alokacji pamięci.</p>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-features">Funkcjonalności</h2>
+        <ul data-i18n="p8-features"><li><strong>Jedno wywołanie</strong> - sygnał wysyła się przez <code>Signals.Send(...)</code>, niezależnie od assembly.</li><li><strong>Okno edytora</strong> - sygnały deklaruje się w dedykowanym oknie, bez ręcznego pisania interfejsów.</li><li><strong>Zero alokacji</strong> - wysyłanie sygnałów nie obciąża Garbage Collectora.</li></ul>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-role">Moja rola</h2>
+        <p data-i18n="p8-role">Projektuję i rozwijam cały system. Publiczne API generuje Roslyn Source Generator, a Mono.Cecil automatycznie dodaje rejestrację odbiorców w <code>Awake</code>/<code>OnDestroy</code>.</p>
+      </section>
     </div>
     <div class="project-side">
       <div class="side-field">
@@ -80,14 +83,9 @@
         <span class="label" data-i18n="side-focus-label">Zakres</span>
         <span class="value" data-i18n="side-focus-8">Architektura / Source Generators</span>
       </div>
-      <div class="work-box">
-        <span class="label" data-i18n="side-work-label">Moja odpowiedzialność</span>
-        <ul>
-          <li data-i18n="work-8-1">Podział pracy: Source Generator + Cecil</li>
-          <li data-i18n="work-8-2">Okno edytorowe zamiast ręcznych interfejsów</li>
-          <li data-i18n="work-8-3">Tryby łączenia bez DynamicInvoke</li>
-          <li data-i18n="work-8-4">Zasada bezpieczeństwa Weavera</li>
-        </ul>
+      <div class="side-field">
+        <span class="label" data-i18n="side-tech-label">Technologie</span>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Roslyn Source Generators</span><span>Mono.Cecil</span><span>IL Weaving</span></div>
       </div>
     </div>
   </div>
@@ -110,21 +108,29 @@
   <div class="shell footer-grid">
     <div class="footer-lead">
       <p class="kicker"><span></span> <span data-i18n="contact-kicker">Kontakt</span></p>
-      <h2 data-i18n="contact-h2">Masz projekt, który potrzebuje<br>Unity Developera?</h2>
+      <h2 data-i18n="contact-h2">Szukasz developera C#<br>do zespołu?</h2>
       <p data-i18n="contact-p1">Porozmawiajmy o tym, co trzeba zbudować. Odpowiadam zwykle w ciągu 24h.</p>
       <a class="footer-email" href="mailto:tobiasz7182@gmail.com">tobiasz7182@gmail.com <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-details">
+      <div>
+        <span class="label" data-i18n="contact-phone">Telefon</span>
+        <a href="tel:+48669030404">+48 669 030 404</a>
+      </div>
+      <div>
+        <span class="label" data-i18n="contact-location">Lokalizacja</span>
+        <span class="footer-text" data-i18n="contact-location-value">Poznań / zdalnie</span>
+      </div>
       <div>
         <span class="label" data-i18n="contact-discord">Discord</span>
         <span class="footer-text">tobiasz8676</span>
       </div>
       <div>
         <span class="label" data-i18n="contact-github-new">GitHub</span>
-        <a href="https://github.com/internal-quack" target="_blank" rel="noopener">internal-quack ↗</a>
+        <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
       </div>
       <div>
-        <span class="label">CV / Referencje</span>
+        <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
         <a href="../../CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener">CV (PL) ↓</a>
         <a href="../../CV_Tobiasz_Mazurek_ENG.pdf" target="_blank" rel="noopener">CV (EN) ↓</a>
         <a href="../../Referencje.pdf" target="_blank" rel="noopener" data-i18n="contact-reference">Referencja ↓</a>
@@ -137,6 +143,6 @@
   </div>
 </footer>
 
-<script src="../../script.js?v=3" defer></script>
+<script src="../../script.js?v=22" defer></script>
 </body>
 </html>

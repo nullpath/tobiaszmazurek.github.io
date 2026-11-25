@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tobiasz Mazurek — Unity Developer</title>
-<meta name="description" content="Portfolio Tobiasza Mazurka, Unity Developera — gry wydane na Steam, projekty z game jamów, własne narzędzia i architektura.">
+<title>Tobiasz Mazurek - Software Developer (C# / Unity / .NET)</title>
+<meta name="description" content="Portfolio Tobiasza Mazurka, Software Developera (C#, Unity, .NET) - gry wydane na Steam, własne narzędzia, architektura i praca z agentami AI.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=58">
 </head>
 <body>
 
@@ -42,86 +42,111 @@
 
 <main>
 
-<section class="hero">
-  <div class="shell">
-    <p class="kicker kicker-greeting"><span></span> <span data-i18n="hero-kicker">Cześć, miło Cię tu widzieć 👋</span></p>
-    <h1 data-i18n="hero-h1">Unity <em>Developer</em>.</h1>
-    <p class="hero-sub" data-i18n="hero-sub">Projektuję systemy gameplayowe i narzędzia Unity — multiplayer, Source Generators, IL Weaving — i prowadzę je od prototypu po wydanie na Steam.</p>
-    <div class="hero-stats">
-      <span><strong>12</strong> <span data-i18n="hero-stat1">projektów</span></span>
-      <span><strong>2</strong> <span data-i18n="hero-stat2">gry na Steam</span></span>
-      <span><strong>Unity</strong> <span data-i18n="hero-stat3">własne narzędzia</span></span>
+<section class="hero hero-full">
+  <div class="shell hero-layout">
+    <div class="hero-copy">
+      <p class="kicker kicker-greeting"><span></span> <span data-i18n="hero-kicker">Cześć, miło Cię tu widzieć 👋</span></p>
+      <h1 data-i18n="hero-h1">Software <em>Developer</em>.</h1>
+      <p class="hero-stack">C# · Unity · .NET · AI-assisted development</p>
+      <p class="hero-sub" data-i18n="hero-sub">Projektuję i programuję gry, narzędzia i aplikacje w Unity i .NET. Mam za sobą premiery gier na Steamie, budowałem systemy multiplayer i własne narzędzia oparte na Source Generators i IL Weaving.</p>
+      <div class="hero-stats">
+        <span data-i18n="hero-stat-unity"><strong>5+</strong> lat w Unity</span>
+        <span data-i18n="hero-stat-commercial"><strong>2,5+</strong> roku komercyjnie</span>
+        <span data-i18n="hero-stat-steam"><strong>2</strong> gry na Steam</span>
+        <span data-i18n="hero-stat-projects"><strong>12</strong> projektów</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#kontakt"><span data-i18n="hero-cta-contact">Napisz do mnie</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-outline" href="#projekty"><span data-i18n="hero-cta-projects">Zobacz projekty</span></a>
+      </div>
     </div>
+    <figure class="hero-code">
+      <div class="hero-code-bar"><span></span><span></span><span></span><em>Developer.cs</em></div>
+<pre aria-hidden="true"><code><span class="code-line"><span class="tk-kw">public class</span> <span class="tk-ty">Tobiasz</span> : <span class="tk-ty">Developer</span></span>
+<span class="code-line">{</span>
+<span class="code-line">    <span class="tk-fd">Stack</span>   = [<span class="tk-st">"C#"</span>, <span class="tk-st">"Unity"</span>, <span class="tk-st">".NET"</span>];</span>
+<span class="code-line">    <span class="tk-fd">Tooling</span> = [<span class="tk-st">"Source Generators"</span>,</span>
+<span class="code-line">               <span class="tk-st">"IL Weaving"</span>,</span>
+<span class="code-line">               <span class="tk-st">"Reflection"</span>];</span>
+<span class="code-line">    <span class="tk-fd">Shipped</span> = <span class="tk-nu">2</span>; <span class="tk-cm">// Steam</span></span>
+<span class="code-line">    <span class="tk-fd">Based</span>   = <span class="tk-st">"<span data-i18n="hero-code-based">Poznań / zdalnie</span>"</span>;</span>
+<span class="code-hl"><span class="code-line"><span class="tk-ok">    // <span data-i18n="hero-code-avail">etat · dostępny od zaraz</span></span></span>
+<span class="code-line">    <span class="tk-fd">Status</span>  = <span class="tk-en">OpenToWork</span>;<span class="code-caret" aria-hidden="true"></span></span></span>
+<span class="code-line">}</span></code></pre>
+      <p class="sr-only" data-i18n="hero-avail">Szukam pracy na etat · dostępny od zaraz · Poznań / zdalnie</p>
+    </figure>
   </div>
+  <a class="hero-scroll" href="#projekty"><span data-i18n="hero-scroll">Przewiń</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 
 <section class="projects-section" id="projekty">
   <div class="shell">
+    <p class="kicker projects-title"><span></span> <span data-i18n="nav-projects">Projekty</span></p>
     <div class="grid">
 
+      <div class="card card-has-actions">
+        <div class="card-media"><img src="images/mr-toilet-1.jpg?v=1" alt="Mr Toilet - grafika ze strony Steam">
+          <a class="card-open card-steam" href="https://store.steampowered.com/app/3930150/Mr_Toilet/" target="_blank" rel="noopener" aria-label="Steam" title="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a>
+        </div>
+        <div class="card-meta">
+          <p class="eyebrow" data-i18n="card-eyebrow-1">Gameplay Programmer · Steam</p>
+          <h3><a class="card-link" href="portfolio/mr-toilet/">Mr Toilet</a></h3>
+          <p data-i18n="card-teaser-1">Symulator prowadzenia publicznej toalety.</p>
+        </div>
+      </div>
+
+      <div class="card card-has-actions">
+        <div class="card-media"><img src="images/nerd-simulator-1.jpg?v=1" alt="Nerd Simulator - grafika ze strony Steam">
+          <a class="card-open card-steam" href="https://store.steampowered.com/app/3128220/Nerd_Simulator/" target="_blank" rel="noopener" aria-label="Steam" title="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a>
+        </div>
+        <div class="card-meta">
+          <p class="eyebrow" data-i18n="card-eyebrow-2">Gameplay Programmer · Steam</p>
+          <h3><a class="card-link" href="portfolio/nerd-simulator/">Nerd Simulator</a></h3>
+          <p data-i18n="card-teaser-2">Humorystyczna przygodówka o wyprowadzce od mamy.</p>
+        </div>
+      </div>
+
       <a class="card" href="portfolio/simply-signals/">
-        <div class="card-media"><img src="images/simply-signals-1.jpg?v=1" alt="Simply Signals — struktura projektu Unity" loading="lazy">
+        <div class="card-media"><img src="images/simply-signals-1.jpg?v=1" alt="Simply Signals - struktura projektu Unity">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
           <p class="eyebrow" data-i18n="card-eyebrow-8">Narzędzia / Systemy · Unity</p>
           <h3>Simply Signals</h3>
-          <p data-i18n="card-teaser-8">Zero-alokacyjny system komunikacji między systemami gry.</p>
+          <p data-i18n="card-teaser-8">Biblioteka do komunikacji między systemami gry w Unity.</p>
         </div>
       </a>
 
       <a class="card" href="portfolio/quick-load/">
-        <div class="card-media"><img src="images/quick-load-1.jpg" alt="QuickLoad — przycisk Play w toolbarze Unity" loading="lazy">
+        <div class="card-media"><img src="images/quick-load-1.jpg" alt="QuickLoad - przycisk Play w toolbarze Unity">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
           <p class="eyebrow" data-i18n="card-eyebrow-quickload">Narzędzia Unity · Stabilne</p>
           <h3>QuickLoad</h3>
-          <p data-i18n="card-teaser-quickload">Wejście w Play Mode z dowolnej sceny bez łamania startowego flow gry.</p>
+          <p data-i18n="card-teaser-quickload">Narzędzie przyspieszające przeładowywanie scen w Unity.</p>
         </div>
       </a>
 
-      <a class="card" href="portfolio/mr-toilet/">
-        <div class="card-media"><img src="images/mr-toilet-1.jpg?v=1" alt="Mr Toilet — grafika ze strony Steam" loading="lazy">
+      <a class="card" href="portfolio/route-system/">
+        <div class="card-media icon-cover"><img src="images/icons/system-tras.svg" alt="System tras - ikona projektu">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
-          <p class="eyebrow" data-i18n="card-eyebrow-1">Gameplay Programmer · Steam</p>
-          <h3>Mr Toilet</h3>
-          <p data-i18n="card-teaser-1">Symulator sprzątania toalety, który trafił na Steam.</p>
-        </div>
-      </a>
-
-      <a class="card" href="portfolio/nerd-simulator/">
-        <div class="card-media"><img src="images/nerd-simulator-1.jpg?v=1" alt="Nerd Simulator — grafika ze strony Steam" loading="lazy">
-          <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-        </div>
-        <div class="card-meta">
-          <p class="eyebrow" data-i18n="card-eyebrow-2">Gameplay Programmer · Steam</p>
-          <h3>Nerd Simulator</h3>
-          <p data-i18n="card-teaser-2">Humorystyczna przygodówka o wyprowadzce od mamy.</p>
-        </div>
-      </a>
-
-      <a class="card" href="portfolio/indian-lumberjack/">
-        <div class="card-media"><img src="images/indian-lumberjack-1.jpg?v=1" alt="Indian Lumberjack — rozgrywka, wariant leśny" loading="lazy">
-          <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
-        </div>
-        <div class="card-meta">
-          <p class="eyebrow" data-i18n="card-eyebrow-6">Game Programmer · Solo Dev</p>
-          <h3>Indian Lumberjack</h3>
-          <p data-i18n="card-teaser-6">Zręcznościowa gra o zbieraniu drewna na przetrwanie zimy.</p>
+          <p class="eyebrow" data-i18n="card-eyebrow-12">Software / Nawigacja · Komercyjne</p>
+          <h3>System tras</h3>
+          <p data-i18n="card-teaser-12">Aplikacja do planowania tras i nawigacji dla kierowców.</p>
         </div>
       </a>
 
       <a class="card" href="portfolio/blade-river/">
-        <div class="card-media"><img src="images/blade-river-1.jpg?v=1" alt="Blade River — starcie z wrogami na polanie" loading="lazy">
+        <div class="card-media"><img src="images/blade-river-1.jpg?v=1" alt="Blade River - starcie z wrogami na polanie">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
           <p class="eyebrow" data-i18n="card-eyebrow-blade">Gameplay Programmer · Solo Dev</p>
           <h3>Blade River</h3>
-          <p data-i18n="card-teaser-blade">Hack and slash z widokiem z góry i umiejętnościami na cooldownie.</p>
+          <p data-i18n="card-teaser-blade">Hack and slash o walce z falami przeciwników.</p>
         </div>
       </a>
 
@@ -140,43 +165,40 @@
   <div class="shell">
     <div class="capabilities-head">
       <div>
-        <p class="kicker"><span></span> <span data-i18n="cap-kicker">Freelance, dopasowany do projektu</span></p>
-        <h2 data-i18n="cap-h2">W czym mogę pomóc.</h2>
+        <p class="kicker"><span></span> <span data-i18n="cap-kicker">Specjalizacja</span></p>
+        <h2 data-i18n="cap-h2">Czym się zajmuję.</h2>
       </div>
-      <p class="section-lead" data-i18n="cap-lead">Mogę poprowadzić warstwę multiplayer, dołączyć do zespołu na czas projektu albo wziąć pełną odpowiedzialność za build.</p>
     </div>
     <div class="capabilities-grid">
       <div class="cap-card">
-        <div class="cap-head">
-          <span class="cap-num">01</span>
-          <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10v4M4 12h4m6-1h.01M17 13h.01"/></svg></span>
-        </div>
-        <h3 data-i18n="cap-3-h">Pełny development gry</h3>
-        <p data-i18n="cap-3-p">Od pierwszego prototypu po wydanie na Steam — gameplay, systemy, optymalizacja i wymogi platformy.</p>
+        <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10v4M4 12h4m6-1h.01M17 13h.01"/></svg></span>
+        <h3 data-i18n="cap-gameplay-h">Systemy gameplayowe</h3>
+        <p data-i18n="cap-gameplay-p">Pętle rozgrywki, ekonomia, minigry, zapisy i UI - tak powstały Mr Toilet i Nerd Simulator.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-head">
-          <span class="cap-num">02</span>
-          <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-        </div>
-        <h3 data-i18n="cap-2-h">Narzędzia edytorskie</h3>
-        <p data-i18n="cap-2-p">Property Drawers, Interface Drawers, Source Generators, IL Weaving — narzędzia, które realnie przyspieszają pracę całego zespołu.</p>
+        <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M5 8v2a2 2 0 0 0 2 2h2m8-4v2a2 2 0 0 1-2 2h-2m-2 0v2"/></svg></span>
+        <h3 data-i18n="cap-network-h">Multiplayer i sieć</h3>
+        <p data-i18n="cap-network-p">Sesje, matchmaking, synchronizacja, serwer dedykowany - Netcode for GameObjects, PurrNet, Photon, FishNet, Unity Gaming Services.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-head">
-          <span class="cap-num">03</span>
-          <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M5 8v2a2 2 0 0 0 2 2h2m8-4v2a2 2 0 0 1-2 2h-2m-2 0v2"/></svg></span>
-        </div>
-        <h3 data-i18n="cap-1-h">Systemy sieciowe</h3>
-        <p data-i18n="cap-1-p">Wdrażam multiplayer w nowej albo istniejącej grze — Netcode for GameObjects, PurrNet, Photon, FishNet, Unity Game Services.</p>
+        <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+        <h3 data-i18n="cap-arch-h">Architektura kodu</h3>
+        <p data-i18n="cap-arch-p">Source Generators, IL Weaving, DI, ECS - kod, który zrozumie cały zespół, nie tylko ja.</p>
       </div>
       <div class="cap-card">
-        <div class="cap-head">
-          <span class="cap-num">04</span>
-          <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        </div>
-        <h3 data-i18n="cap-4-h">Dołączenie do zespołu</h3>
-        <p data-i18n="cap-4-p">Pracowałem solo, w kilkuosobowych ekipach i w 13-osobowym zespole produkcyjnym — potrafię się szybko wdrożyć.</p>
+        <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <h3 data-i18n="cap-tools-h">Narzędzia edytorskie</h3>
+        <p data-i18n="cap-tools-p">Inspektory, drawery i narzędzia jak QuickLoad, które skracają codzienną pracę zespołu.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+        <h3 data-i18n="cap-release-h">Od prototypu do Steam</h3>
+        <p data-i18n="cap-release-p">Doprowadziłem dwie gry do premiery - optymalizacja, stabilność i wymogi platformy.</p>
+      </div>
+      <div class="cap-card">
+        <span class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+        <h3 data-i18n="cap-ai-h">Praca z AI</h3>
+        <p data-i18n="cap-ai-p">Na co dzień Claude, także w edytorze Unity przez MCP - AI zna kontekst projektu, a decyzje techniczne zostają po mojej stronie.</p>
       </div>
     </div>
   </div>
@@ -188,13 +210,13 @@
     <div class="testimonial-grid">
       <div class="testimonial">
         <svg class="testimonial-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6.83v-6.83H4.5a2.67 2.67 0 0 1 2.67-2.67V6zm10 0A5.17 5.17 0 0 0 12 11.17V18h6.83v-6.83H14.5a2.67 2.67 0 0 1 2.67-2.67V6z"/></svg>
-        <p data-i18n="about-quote">„Osoba zaangażowana i chętna do nauki, otwarta na feedback i konsekwentnie rozwijająca swoje umiejętności — od pisania czytelnego kodu, przez rozwiązywanie problemów, po pracę z repozytorium. Rzetelny, ambitny i godny zaufania współpracownik.”</p>
-        <cite data-i18n="about-quote-cite">— Radosław Kozaczuk, 2025</cite>
+        <p data-i18n="about-quote">„Osoba zaangażowana i chętna do nauki, otwarta na feedback i konsekwentnie rozwijająca swoje umiejętności - od pisania czytelnego kodu, przez rozwiązywanie problemów, po pracę z repozytorium. Rzetelny, ambitny i godny zaufania współpracownik.”</p>
+        <cite data-i18n="about-quote-cite">- Radosław Kozaczuk, 2025</cite>
       </div>
       <div class="testimonial">
         <svg class="testimonial-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6.83v-6.83H4.5a2.67 2.67 0 0 1 2.67-2.67V6zm10 0A5.17 5.17 0 0 0 12 11.17V18h6.83v-6.83H14.5a2.67 2.67 0 0 1 2.67-2.67V6z"/></svg>
-        <p data-i18n="about-quote2">„Zawsze można było na niego liczyć — chętnie wspierał innych członków zespołu i dzielił się swoją wiedzą. Z pełnym przekonaniem mogę polecić Tobiasza jako osobę zaangażowaną, kompetentną i godną zaufania.”</p>
-        <cite data-i18n="about-quote2-cite">— referencja, Radikate, 2026</cite>
+        <p data-i18n="about-quote2">„Zawsze można było na niego liczyć - chętnie wspierał innych członków zespołu i dzielił się swoją wiedzą. Z pełnym przekonaniem mogę polecić Tobiasza jako osobę zaangażowaną, kompetentną i godną zaufania.”</p>
+        <cite data-i18n="about-quote2-cite">- referencja, Radikate, 2026</cite>
       </div>
     </div>
   </div>
@@ -206,21 +228,29 @@
   <div class="shell footer-grid">
     <div class="footer-lead">
       <p class="kicker"><span></span> <span data-i18n="contact-kicker">Kontakt</span></p>
-      <h2 data-i18n="contact-h2">Masz projekt, który potrzebuje<br>Unity Developera?</h2>
+      <h2 data-i18n="contact-h2">Szukasz developera C#<br>do zespołu?</h2>
       <p data-i18n="contact-p1">Porozmawiajmy o tym, co trzeba zbudować. Odpowiadam zwykle w ciągu 24h.</p>
       <a class="footer-email" href="mailto:tobiasz7182@gmail.com">tobiasz7182@gmail.com <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-details">
+      <div>
+        <span class="label" data-i18n="contact-phone">Telefon</span>
+        <a href="tel:+48669030404">+48 669 030 404</a>
+      </div>
+      <div>
+        <span class="label" data-i18n="contact-location">Lokalizacja</span>
+        <span class="footer-text" data-i18n="contact-location-value">Poznań / zdalnie</span>
+      </div>
       <div>
         <span class="label" data-i18n="contact-discord">Discord</span>
         <span class="footer-text">tobiasz8676</span>
       </div>
       <div>
         <span class="label" data-i18n="contact-github-new">GitHub</span>
-        <a href="https://github.com/internal-quack" target="_blank" rel="noopener">internal-quack ↗</a>
+        <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
       </div>
       <div>
-        <span class="label">CV / Referencje</span>
+        <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
         <a href="CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener">CV (PL) ↓</a>
         <a href="CV_Tobiasz_Mazurek_ENG.pdf" target="_blank" rel="noopener">CV (EN) ↓</a>
         <a href="Referencje.pdf" target="_blank" rel="noopener" data-i18n="contact-reference">Referencja ↓</a>
@@ -233,6 +263,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=3" defer></script>
+<script src="script.js?v=22" defer></script>
 </body>
 </html>

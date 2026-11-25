@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Narzędzia edytorskie — Tobiasz Mazurek</title>
-<meta name="description" content="Narzędzia edytorskie — zestaw narzędzi Unity (Anchor Converter, Font Auto-Size Converter, Interface Drawer) przyspieszających pracę całego zespołu, autorstwa Tobiasza Mazurka.">
+<title>Narzędzia edytorskie - Tobiasz Mazurek</title>
+<meta name="description" content="Narzędzia edytorskie - zestaw narzędzi Unity (Anchor Converter, Font Auto-Size Converter, Interface Drawer) przyspieszających pracę całego zespołu, autorstwa Tobiasza Mazurka.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=3">
+<link rel="stylesheet" href="../../styles.css?v=58">
 </head>
 <body>
 
@@ -45,10 +45,10 @@
   <div class="shell">
     <a class="breadcrumb" href="../../projects.html" data-i18n="back-to-projects">← Wszystkie projekty</a>
     <div class="project-cover">
-      <img src="../../images/narzedzia-edytorskie-1.jpg" alt="Struktura projektu — foldery Plugins i Resources">
+      <img src="../../images/narzedzia-edytorskie-1.jpg" alt="Struktura projektu - foldery Plugins i Resources">
     </div>
     <div class="filmstrip">
-      <button type="button" class="active"><img src="../../images/narzedzia-edytorskie-1.jpg" alt="Struktura projektu — foldery Plugins i Resources"></button>
+      <button type="button" class="active"><img src="../../images/narzedzia-edytorskie-1.jpg" alt="Struktura projektu - foldery Plugins i Resources"></button>
       <button type="button"><img src="../../images/narzedzia-edytorskie-2.jpg" alt="Struktura atrybutu OnValueChange z IL Weaverem"></button>
     </div>
   </div>
@@ -57,17 +57,21 @@
 <section class="project-body">
   <div class="shell project-layout">
     <div class="project-copy">
-      <p class="eyebrow" data-i18n="card-eyebrow-10">Narzędzia Unity · Wewnętrzne</p>
+      <p class="eyebrow" data-i18n="type-tool">Narzędzie Unity</p>
       <h1>Narzędzia edytorskie</h1>
-      <p class="tagline" data-i18n="card-teaser-10">Zestaw narzędzi przyspieszających pracę całego zespołu.</p>
-      <p class="lead" data-i18n="p10-p">Nikt nie chwali się narzędziami edytorskimi na pierwszej rozmowie kwalifikacyjnej, a to one najbardziej przyspieszają pracę całego zespołu. Zestaw mniejszych narzędzi używanych codziennie:</p>
-      <ul data-i18n="p10-p-split">
-        <li><strong>Anchor Converter</strong>Konwertujący UI na anchory względne do ekranu.</li>
-        <li><strong>Font Auto-Size Converter</strong>Ujednolicający skalowanie tekstów pod różne rozdzielczości.</li>
-        <li><strong>Interface Drawer</strong>Rysuje interfejsy w Inspectorze, czego Unity domyślnie nie potrafi.</li>
-      </ul>
-      <p data-i18n="p10-detail">Całość spięta własnym systemem wstrzykiwania referencji przez atrybuty i reflection oraz atrybutem <code>[OnValueChange]</code> generującym backing field przez IL Weaving.</p>
-      <div class="tags"><span>Custom Editor</span><span>Property Drawer</span><span>C# Reflection</span><span>IL Weaving</span></div>
+      <p class="tagline" data-i18n="card-teaser-10">Zestaw narzędzi przyspieszających pracę w edytorze Unity.</p>
+      <section class="project-section">
+        <h2 data-i18n="section-about">O projekcie</h2>
+        <p data-i18n="p10-about">Nikt nie chwali się narzędziami edytorskimi na pierwszej rozmowie kwalifikacyjnej, a to one najbardziej przyspieszają pracę całego zespołu. To zestaw mniejszych narzędzi do Unity, używanych na co dzień.</p>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-features">Funkcjonalności</h2>
+        <ul data-i18n="p10-features"><li><strong>Anchor Converter</strong> - zamienia elementy UI na anchory względne do ekranu.</li><li><strong>Font Auto-Size Converter</strong> - ujednolica skalowanie tekstów pod różne rozdzielczości.</li><li><strong>Interface Drawer</strong> - rysuje interfejsy w Inspectorze, czego Unity domyślnie nie potrafi.</li></ul>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-role">Moja rola</h2>
+        <p data-i18n="p10-role">Zaprojektowałem i napisałem wszystkie narzędzia. Całość spiąłem własnym systemem wstrzykiwania referencji przez atrybuty i reflection oraz atrybutem <code>[OnValueChange]</code>, który generuje backing field przez IL Weaving.</p>
+      </section>
     </div>
     <div class="project-side">
       <div class="side-field">
@@ -78,13 +82,9 @@
         <span class="label" data-i18n="side-focus-label">Zakres</span>
         <span class="value" data-i18n="side-focus-10">Custom Editor Tools</span>
       </div>
-      <div class="work-box">
-        <span class="label" data-i18n="side-work-label">Moja odpowiedzialność</span>
-        <ul>
-          <li data-i18n="work-10-1">Anchor Converter</li>
-          <li data-i18n="work-10-2">Font Auto-Size Converter</li>
-          <li data-i18n="work-10-3">Interface Drawer</li>
-        </ul>
+      <div class="side-field">
+        <span class="label" data-i18n="side-tech-label">Technologie</span>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Custom Editor</span><span>Property Drawer</span><span>Reflection</span><span>IL Weaving</span></div>
       </div>
     </div>
   </div>
@@ -107,21 +107,29 @@
   <div class="shell footer-grid">
     <div class="footer-lead">
       <p class="kicker"><span></span> <span data-i18n="contact-kicker">Kontakt</span></p>
-      <h2 data-i18n="contact-h2">Masz projekt, który potrzebuje<br>Unity Developera?</h2>
+      <h2 data-i18n="contact-h2">Szukasz developera C#<br>do zespołu?</h2>
       <p data-i18n="contact-p1">Porozmawiajmy o tym, co trzeba zbudować. Odpowiadam zwykle w ciągu 24h.</p>
       <a class="footer-email" href="mailto:tobiasz7182@gmail.com">tobiasz7182@gmail.com <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-details">
+      <div>
+        <span class="label" data-i18n="contact-phone">Telefon</span>
+        <a href="tel:+48669030404">+48 669 030 404</a>
+      </div>
+      <div>
+        <span class="label" data-i18n="contact-location">Lokalizacja</span>
+        <span class="footer-text" data-i18n="contact-location-value">Poznań / zdalnie</span>
+      </div>
       <div>
         <span class="label" data-i18n="contact-discord">Discord</span>
         <span class="footer-text">tobiasz8676</span>
       </div>
       <div>
         <span class="label" data-i18n="contact-github-new">GitHub</span>
-        <a href="https://github.com/internal-quack" target="_blank" rel="noopener">internal-quack ↗</a>
+        <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
       </div>
       <div>
-        <span class="label">CV / Referencje</span>
+        <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
         <a href="../../CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener">CV (PL) ↓</a>
         <a href="../../CV_Tobiasz_Mazurek_ENG.pdf" target="_blank" rel="noopener">CV (EN) ↓</a>
         <a href="../../Referencje.pdf" target="_blank" rel="noopener" data-i18n="contact-reference">Referencja ↓</a>
@@ -134,6 +142,6 @@
   </div>
 </footer>
 
-<script src="../../script.js?v=3" defer></script>
+<script src="../../script.js?v=22" defer></script>
 </body>
 </html>

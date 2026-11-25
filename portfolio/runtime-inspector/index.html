@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Runtime Inspector — Tobiasz Mazurek</title>
-<meta name="description" content="Runtime Inspector — wysuwana konsola deweloperska działająca w runtime builda gry, budowana przez Tobiasza Mazurka.">
+<title>Runtime Inspector - Tobiasz Mazurek</title>
+<meta name="description" content="Runtime Inspector - wysuwana konsola deweloperska działająca w runtime builda gry, budowana przez Tobiasza Mazurka.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=3">
+<link rel="stylesheet" href="../../styles.css?v=58">
 </head>
 <body>
 
@@ -45,11 +45,11 @@
   <div class="shell">
     <a class="breadcrumb" href="../../projects.html" data-i18n="back-to-projects">← Wszystkie projekty</a>
     <div class="project-cover">
-      <img src="../../images/runtime-inspector-1.jpg" alt="Runtime Inspector — konsola deweloperska z listą komend">
+      <img src="../../images/runtime-inspector-1.jpg" alt="Runtime Inspector - konsola deweloperska z listą komend">
     </div>
     <div class="filmstrip">
-      <button type="button" class="active"><img src="../../images/runtime-inspector-1.jpg" alt="Runtime Inspector — konsola deweloperska z listą komend"></button>
-      <button type="button"><img src="../../images/runtime-inspector-2.jpg" alt="Runtime Inspector — autouzupełnianie komend"></button>
+      <button type="button" class="active"><img src="../../images/runtime-inspector-1.jpg" alt="Runtime Inspector - konsola deweloperska z listą komend"></button>
+      <button type="button"><img src="../../images/runtime-inspector-2.jpg" alt="Runtime Inspector - autouzupełnianie komend"></button>
     </div>
   </div>
 </section>
@@ -57,18 +57,21 @@
 <section class="project-body">
   <div class="shell project-layout">
     <div class="project-copy">
-      <p class="eyebrow" data-i18n="card-eyebrow-9">Narzędzia Unity · W rozwoju</p>
+      <p class="eyebrow" data-i18n="type-tool">Narzędzie Unity</p>
       <h1>Runtime Inspector</h1>
-      <p class="tagline" data-i18n="card-teaser-9">Konsola deweloperska działająca wewnątrz builda gry.</p>
-      <p class="lead" data-i18n="p9-p">Testowanie pojedynczej metody w zbudowanej grze zwykle oznacza albo osobny panel debugowy pisany pod ten jeden przypadek, albo kolejny build z doklejonym kodem testowym. Runtime Inspector to wysuwana konsola deweloperska działająca wewnątrz builda — dowolna metoda w kodzie staje się silnie typowaną, wywoływalną komendą, bez pisania osobnego panelu do każdego testu. Komendy można zagnieżdżać — wynik jednej trafia jako argument do kolejnej.</p>
-      <p data-i18n="p9-p-split">Każde wywołanie zapisywane jest w logu — dokładnie widać, jaka komenda, z jakimi argumentami i z jakim wynikiem została wykonana, co ułatwia odtworzenie i zgłoszenie buga.</p>
-      <ul data-i18n="p9-detail">
-        <li><strong>Dwie oddzielne przestrzenie komend</strong><code>/</code> dla komend z gry (pełny autocomplete, zagnieżdżanie) i <code>!</code> dla komend narzędzia (list, help, select, undo, clear) — nigdy się nie mieszają w jednym dropdownie.</li>
-        <li><strong>Reflection zamiast IL weavingu — świadomy wybór</strong>Napisałem też wariant z Mono.Cecil, ale zostałem przy reflection — to nie hot path, a jeden spójny system jest łatwiejszy w utrzymaniu. Metody debugowe chroni atrybut <code>[Preserve]</code> przed strippingiem w IL2CPP.</li>
-        <li><strong>Async i Coroutine</strong>Metody zwracające <code>IEnumerator</code>/<code>Task</code> uruchamiają się jako coroutine na osobnym runnerze, ze statusem „running…” widocznym na żywo w logu.</li>
-        <li><strong>Undo/Redo i zagnieżdżone wywołania</strong>Komendy oznaczone jako Undoable trzymają stan przed/po — jedna komenda zamiast restartu sceny. Zagnieżdżone wywołania logują każdy krok osobno, więc widać dokładnie, jaka wartość trafiła do którego argumentu.</li>
-      </ul>
-      <div class="tags"><span>Reflection</span><span>Editor Tools</span><span>Debug Console</span><span>IL2CPP</span></div>
+      <p class="tagline" data-i18n="card-teaser-9">Konsola deweloperska do testowania kodu w trakcie gry.</p>
+      <section class="project-section">
+        <h2 data-i18n="section-about">O projekcie</h2>
+        <p data-i18n="p9-about">Testowanie pojedynczej metody w zbudowanej grze zwykle wymaga osobnego panelu debugowego albo kolejnego builda z dodanym kodem testowym. Runtime Inspector to wysuwana konsola deweloperska działająca w buildzie gry - dowolna metoda staje się silnie typowaną komendą, którą można wywołać bez pisania dedykowanego panelu.</p>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-features">Funkcjonalności</h2>
+        <ul data-i18n="p9-features"><li><strong>Log wywołań</strong> - każda komenda jest zapisywana wraz z argumentami i wynikiem, co ułatwia odtworzenie i zgłoszenie błędu.</li><li><strong>Zagnieżdżanie komend</strong> - wynik jednej komendy można przekazać jako argument kolejnej.</li><li><strong>Dwie przestrzenie komend</strong> - <code>/</code> dla komend gry (autouzupełnianie, zagnieżdżanie) i <code>!</code> dla poleceń narzędzia (list, help, select, undo, clear), wyświetlanych osobno.</li><li><strong>Async i Coroutine</strong> - metody zwracające <code>IEnumerator</code>/<code>Task</code> są uruchamiane jako coroutine na dedykowanym runnerze, a ich status jest widoczny w logu na bieżąco.</li><li><strong>Undo/Redo</strong> - komendy oznaczone jako Undoable przechowują stan sprzed i po wykonaniu, co pozwala cofnąć zmianę bez restartu sceny.</li></ul>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-role">Moja rola</h2>
+        <p data-i18n="p9-role">Projektuję i rozwijam całe narzędzie. Świadomie wybrałem reflection zamiast IL weavingu - napisałem też wariant z Mono.Cecil, ale to nie jest hot path, a jeden spójny system jest łatwiejszy w utrzymaniu. Metody debugowe chroni przed strippingiem w IL2CPP atrybut <code>[Preserve]</code>.</p>
+      </section>
     </div>
     <div class="project-side">
       <div class="side-field">
@@ -79,14 +82,9 @@
         <span class="label" data-i18n="side-focus-label">Zakres</span>
         <span class="value" data-i18n="side-focus-9">Narzędzia deweloperskie</span>
       </div>
-      <div class="work-box">
-        <span class="label" data-i18n="side-work-label">Moja odpowiedzialność</span>
-        <ul>
-          <li data-i18n="work-9-1">Dwie oddzielne przestrzenie komend</li>
-          <li data-i18n="work-9-2">Reflection zamiast IL weavingu</li>
-          <li data-i18n="work-9-3">Async i Coroutine</li>
-          <li data-i18n="work-9-4">Undo/Redo i zagnieżdżone wywołania</li>
-        </ul>
+      <div class="side-field">
+        <span class="label" data-i18n="side-tech-label">Technologie</span>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Reflection</span><span>IL2CPP</span></div>
       </div>
     </div>
   </div>
@@ -109,21 +107,29 @@
   <div class="shell footer-grid">
     <div class="footer-lead">
       <p class="kicker"><span></span> <span data-i18n="contact-kicker">Kontakt</span></p>
-      <h2 data-i18n="contact-h2">Masz projekt, który potrzebuje<br>Unity Developera?</h2>
+      <h2 data-i18n="contact-h2">Szukasz developera C#<br>do zespołu?</h2>
       <p data-i18n="contact-p1">Porozmawiajmy o tym, co trzeba zbudować. Odpowiadam zwykle w ciągu 24h.</p>
       <a class="footer-email" href="mailto:tobiasz7182@gmail.com">tobiasz7182@gmail.com <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-details">
+      <div>
+        <span class="label" data-i18n="contact-phone">Telefon</span>
+        <a href="tel:+48669030404">+48 669 030 404</a>
+      </div>
+      <div>
+        <span class="label" data-i18n="contact-location">Lokalizacja</span>
+        <span class="footer-text" data-i18n="contact-location-value">Poznań / zdalnie</span>
+      </div>
       <div>
         <span class="label" data-i18n="contact-discord">Discord</span>
         <span class="footer-text">tobiasz8676</span>
       </div>
       <div>
         <span class="label" data-i18n="contact-github-new">GitHub</span>
-        <a href="https://github.com/internal-quack" target="_blank" rel="noopener">internal-quack ↗</a>
+        <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
       </div>
       <div>
-        <span class="label">CV / Referencje</span>
+        <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
         <a href="../../CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener">CV (PL) ↓</a>
         <a href="../../CV_Tobiasz_Mazurek_ENG.pdf" target="_blank" rel="noopener">CV (EN) ↓</a>
         <a href="../../Referencje.pdf" target="_blank" rel="noopener" data-i18n="contact-reference">Referencja ↓</a>
@@ -136,6 +142,6 @@
   </div>
 </footer>
 
-<script src="../../script.js?v=3" defer></script>
+<script src="../../script.js?v=22" defer></script>
 </body>
 </html>

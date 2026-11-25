@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuickLoad — Tobiasz Mazurek</title>
-<meta name="description" content="QuickLoad — narzędzie edytorskie Unity Tobiasza Mazurka pozwalające wejść w Play Mode z dowolnej sceny bez łamania startowego flow projektu.">
+<title>QuickLoad - Tobiasz Mazurek</title>
+<meta name="description" content="QuickLoad - narzędzie edytorskie Unity Tobiasza Mazurka pozwalające wejść w Play Mode z dowolnej sceny bez łamania startowego flow projektu.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=3">
+<link rel="stylesheet" href="../../styles.css?v=58">
 </head>
 <body>
 
@@ -45,11 +45,11 @@
   <div class="shell">
     <a class="breadcrumb" href="../../projects.html" data-i18n="back-to-projects">← Wszystkie projekty</a>
     <div class="project-cover">
-      <img src="../../images/quick-load-1.jpg" alt="QuickLoad — przycisk Play w toolbarze Unity">
+      <img src="../../images/quick-load-1.jpg" alt="QuickLoad - przycisk Play w toolbarze Unity">
     </div>
     <div class="filmstrip">
-      <button type="button" class="active"><img src="../../images/quick-load-1.jpg" alt="QuickLoad — przycisk Play w toolbarze Unity"></button>
-      <button type="button"><img src="../../images/quick-load-2.jpg" alt="QuickLoad — ustawienia Init Scene w Project Settings"></button>
+      <button type="button" class="active"><img src="../../images/quick-load-1.jpg" alt="QuickLoad - przycisk Play w toolbarze Unity"></button>
+      <button type="button"><img src="../../images/quick-load-2.jpg" alt="QuickLoad - ustawienia Init Scene w Project Settings"></button>
     </div>
   </div>
 </section>
@@ -57,18 +57,22 @@
 <section class="project-body">
   <div class="shell project-layout">
     <div class="project-copy">
-      <p class="eyebrow" data-i18n="card-eyebrow-quickload">Narzędzia Unity · Stabilne</p>
+      <p class="eyebrow" data-i18n="type-tool">Narzędzie Unity</p>
       <h1>QuickLoad</h1>
-      <p class="tagline" data-i18n="card-teaser-quickload">Wejście w Play Mode z dowolnej sceny bez łamania startowego flow gry.</p>
-      <p class="lead" data-i18n="p-quickload-lead">Testowanie pojedynczej sceny w Unity zwykle oznacza ręczne odtwarzanie całego flow startowego gry — odpalenie Init Scene, managerów i obiektów DontDestroyOnLoad, zanim w ogóle dotrzesz do tego, co chcesz sprawdzić.</p>
-      <p data-i18n="p-quickload-p2">QuickLoad automatyzuje to jednym kliknięciem — Play Mode przechodzi przez Init Scene, inicjalizuje systemy współdzielone, a po zatrzymaniu wraca dokładnie do sceny, nad którą pracowałeś. Jeden przycisk zamiast ręcznego odtwarzania startowego flow za każdym razem.</p>
-      <ul data-i18n="p-quickload-detail">
-        <li><strong>Automatyczny powrót do sceny roboczej</strong>QuickLoad zapamiętuje sceny otwarte przed wejściem w Play Mode i przywraca je po jego zatrzymaniu — bez ręcznego przełączania.</li>
-        <li><strong>Init Scene jako punkt startowy</strong>Wszystko, co musi istnieć raz na start (managery, serwisy), trafia do Init Scene, która jest zamykana zaraz po załadowaniu docelowej sceny — zostają tylko obiekty przeniesione do DontDestroyOnLoad.</li>
-        <li><strong>Wsparcie Multiplayer Play Mode</strong>Wirtualni gracze (klony edytora) też przechodzą przez Init Scene, więc managery i obiekty DontDestroyOnLoad istnieją w każdym oknie testowym.</li>
-        <li><strong>Diagnostyka w konsoli</strong>Jeśli Init Scene nie jest ustawiona w ustawieniach projektu, konsola od razu mówi, co zrobić, zamiast cichego błędu.</li>
-      </ul>
-      <div class="tags"><span>Unity Editor Tool</span><span>Play Mode</span><span>Toolbar Extension</span><span>Multiplayer Play Mode</span></div>
+      <p class="tagline" data-i18n="card-teaser-quickload">Narzędzie przyspieszające przeładowywanie scen w Unity.</p>
+      <section class="project-section">
+        <h2 data-i18n="section-about">O projekcie</h2>
+        <p data-i18n="p-quickload-about">Testowanie pojedynczej sceny w Unity zwykle oznacza ręczne odtwarzanie całego flow startowego gry - odpalenie Init Scene, managerów i obiektów DontDestroyOnLoad, zanim w ogóle dotrzesz do tego, co chcesz sprawdzić.</p>
+        <p data-i18n="p-quickload-about-2">QuickLoad automatyzuje ten proces - jedno kliknięcie uruchamia Play Mode z dowolnej sceny.</p>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-features">Funkcjonalności</h2>
+        <ul data-i18n="p-quickload-features"><li><strong>Przywracanie sceny roboczej</strong> - po wyjściu z Play Mode edytor automatycznie przywraca zestaw scen otwartych przed jego uruchomieniem.</li><li><strong>Init Scene jako punkt wejścia</strong> - scena inicjalizująca tworzy współdzielone systemy (managery, serwisy) i jest zwalniana po załadowaniu sceny docelowej. W pamięci pozostają wyłącznie obiekty oznaczone jako DontDestroyOnLoad.</li><li><strong>Obsługa Multiplayer Play Mode</strong> - instancje wirtualnych graczy (klony edytora) przechodzą ten sam proces inicjalizacji, dzięki czemu każda z nich dysponuje kompletem współdzielonych systemów.</li><li><strong>Walidacja konfiguracji</strong> - brak przypisanej Init Scene w ustawieniach projektu jest zgłaszany w konsoli wraz z instrukcją naprawy, zamiast prowadzić do niejawnych błędów.</li></ul>
+      </section>
+      <section class="project-section">
+        <h2 data-i18n="section-role">Moja rola</h2>
+        <p data-i18n="p-quickload-role">Zaprojektowałem i napisałem całe narzędzie - od rozszerzenia toolbara edytora po obsługę Multiplayer Play Mode.</p>
+      </section>
     </div>
     <div class="project-side">
       <div class="side-field">
@@ -79,16 +83,11 @@
         <span class="label" data-i18n="side-focus-label">Zakres</span>
         <span class="value" data-i18n="side-focus-quickload">Narzędzie edytorskie Unity</span>
       </div>
-      <a class="btn-accent" href="https://github.com/internal-quack/quick-load" target="_blank" rel="noopener"><span data-i18n="side-github-btn">Zobacz repo</span> ↗</a>
-      <div class="work-box">
-        <span class="label" data-i18n="side-work-label">Moja odpowiedzialność</span>
-        <ul>
-          <li data-i18n="work-quickload-1">Automatyczny powrót do sceny roboczej</li>
-          <li data-i18n="work-quickload-2">Init Scene jako punkt startowy</li>
-          <li data-i18n="work-quickload-3">Wsparcie Multiplayer Play Mode</li>
-          <li data-i18n="work-quickload-4">Diagnostyka w konsoli</li>
-        </ul>
+      <div class="side-field">
+        <span class="label" data-i18n="side-tech-label">Technologie</span>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Editor Toolbar</span><span>Multiplayer Play Mode</span></div>
       </div>
+      <a class="btn-accent" href="https://github.com/nullpath/quick-load" target="_blank" rel="noopener"><span data-i18n="side-github-btn">Zobacz repo</span> ↗</a>
     </div>
   </div>
 </section>
@@ -110,21 +109,29 @@
   <div class="shell footer-grid">
     <div class="footer-lead">
       <p class="kicker"><span></span> <span data-i18n="contact-kicker">Kontakt</span></p>
-      <h2 data-i18n="contact-h2">Masz projekt, który potrzebuje<br>Unity Developera?</h2>
+      <h2 data-i18n="contact-h2">Szukasz developera C#<br>do zespołu?</h2>
       <p data-i18n="contact-p1">Porozmawiajmy o tym, co trzeba zbudować. Odpowiadam zwykle w ciągu 24h.</p>
       <a class="footer-email" href="mailto:tobiasz7182@gmail.com">tobiasz7182@gmail.com <span aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-details">
+      <div>
+        <span class="label" data-i18n="contact-phone">Telefon</span>
+        <a href="tel:+48669030404">+48 669 030 404</a>
+      </div>
+      <div>
+        <span class="label" data-i18n="contact-location">Lokalizacja</span>
+        <span class="footer-text" data-i18n="contact-location-value">Poznań / zdalnie</span>
+      </div>
       <div>
         <span class="label" data-i18n="contact-discord">Discord</span>
         <span class="footer-text">tobiasz8676</span>
       </div>
       <div>
         <span class="label" data-i18n="contact-github-new">GitHub</span>
-        <a href="https://github.com/internal-quack" target="_blank" rel="noopener">internal-quack ↗</a>
+        <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
       </div>
       <div>
-        <span class="label">CV / Referencje</span>
+        <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
         <a href="../../CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener">CV (PL) ↓</a>
         <a href="../../CV_Tobiasz_Mazurek_ENG.pdf" target="_blank" rel="noopener">CV (EN) ↓</a>
         <a href="../../Referencje.pdf" target="_blank" rel="noopener" data-i18n="contact-reference">Referencja ↓</a>
@@ -137,6 +144,6 @@
   </div>
 </footer>
 
-<script src="../../script.js?v=3" defer></script>
+<script src="../../script.js?v=22" defer></script>
 </body>
 </html>
