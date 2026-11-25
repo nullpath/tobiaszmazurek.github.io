@@ -21,6 +21,7 @@
 /* ------------------------------------------------------- PL/EN language */
 (function(){
   const EN = {
+    'tag-calisthenics':'Calisthenics','tag-running':'Running','tag-travel':'Travel','name-editor-tools':'Editor Tools','name-route-system':'Route System','title-about':'About - Tobiasz Mazurek','title-career':'Experience - Tobiasz Mazurek','title-projects':'Projects - Tobiasz Mazurek','title-contact':'Contact - Tobiasz Mazurek','title-editor-tools':'Editor Tools - Tobiasz Mazurek','title-route-system':'Route System - Tobiasz Mazurek',
     'nav-start':'Home','nav-projects':'Projects','nav-about':'About','nav-career':'Experience',
     'nav-contact':'Contact','nav-productions':'Productions','nav-tools':'Tools','nav-games':'Games','nav-all':'All',
     'nav-software':'Software','nav-roadmap':'Roadmap','back-to-projects':'← All projects',
@@ -38,7 +39,7 @@
     'cap-arch-h':'Code architecture',
     'cap-arch-p':'Source Generators, IL Weaving, DI, ECS - code the whole team can understand, not just me.',
     'cap-tools-h':'Editor tooling',
-    'cap-tools-p':'Inspectors, drawers, and tools like QuickLoad that cut down the team’s day-to-day work.',
+    'cap-tools-p':'Inspectors, drawers, and tools like QuickLoad that speed up the team’s day-to-day work.',
     'cap-release-h':'From prototype to Steam',
     'cap-release-p':'I’ve taken two games to launch - optimization, stability, and platform requirements.',
     'cap-ai-h':'Working with AI',
@@ -71,13 +72,15 @@
     'hero-loc':'open to remote / relocation',
     'hero-kicker':'Hey, great to have you here 👋',
     'hero-h1':'Software <em>Developer</em>.',
-    'hero-sub':'I design and build games, tools and applications in Unity and .NET. I’ve been part of game launches on Steam and built multiplayer systems and custom tooling on Source Generators and IL Weaving.',
+    'hero-sub':'I design and build games, tools and applications in Unity and .NET. I’ve shipped games on Steam, built multiplayer systems, and created custom tooling with Source Generators and IL Weaving.',
     'hero-code-based':'Poznań / remote','hero-code-avail':'full-time · available now',
     'hero-scroll':'Scroll',
+    'u-avail':'Now · full-time',
+    'variant-software':'Software','variant-gamedev':'Gamedev',
     'hero-cta-contact':'Get in touch','hero-cta-projects':'See projects',
     'hero-avail':'Open to full-time roles · available immediately · Poznań / remote',
     'hero-stat-unity':'<strong>5+</strong> years in Unity',
-    'hero-stat-commercial':'<strong>2.5+</strong> years commercial',
+    'hero-stat-commercial':'<strong>2.5+</strong> years professionally',
     'hero-stat-steam':'<strong>2</strong> games on Steam',
     'hero-stat-projects':'<strong>12</strong> projects',
     'about-stat1':'years in Unity','about-stat2':'projects','about-stat3':'titles on Steam',
@@ -109,7 +112,7 @@
     'career-edu-kicker':'Education',
     'career-edu-h2':'Learning',
     'career-work-kicker':'Experience',
-    'career-work-h2':'Professional career',
+    'career-work-h2':'Work experience',
     'career-date-0':'2017 - 2021','career-title-0':'Technical school - Refrigeration &amp; Air Conditioning',
     'career-desc-0':'Transport-Electrical School Complex, Ostrów Wielkopolski. Before I started programming, I was training in a completely different trade.',
     'career-date-1':'March 2021 - March 2024','career-title-1':'University of Lower Silesia',
@@ -119,10 +122,10 @@
     'career-date-3':'11.2022 - 06.2023','career-title-3':'Dream Eater Interactive','career-meta-3':'Unity Developer · Oleśnica · remote',
     'career-desc-3':'I worked as a Unity programmer. I was responsible for the multiplayer layer: session management, matchmaking, and data sync between clients. I also designed and implemented enemy AI, including the decision logic driving their behavior toward the player. I built both systems from scratch, from architecture to a working implementation.',
     'career-date-4':'07.2024 - 07.2025','career-title-4':'New Ance Studios','career-meta-4':'Unity Developer · Warsaw · remote',
-    'career-desc-4':'I joined a 13-person group, where I broke functionality within a larger project down into separate, self-contained modules. I worked on ECS architecture, standing up a dedicated server, and Unity networking - including Unity Gaming Services (matchmaking, relay, lobby). That’s where I really learned to work with larger, distributed network infrastructure, not just local multiplayer.',
+    'career-desc-4':'I joined a 13-person team, where I broke functionality within a larger project down into separate, self-contained modules. I worked on ECS architecture, standing up a dedicated server, and Unity networking - including Unity Gaming Services (matchmaking, relay, lobby). That’s where I really learned to work with larger, distributed network infrastructure, not just local multiplayer.',
     'career-date-5':'04.2025 - 07.2026','career-title-5':'Radikate','career-meta-5':'Unity Developer · Warsaw · remote',
     'career-desc-5':'I worked as a programmer on <strong>Nerd Simulator</strong> and <strong>Mr Toilet</strong> - writing code from early prototypes through to finished features, and building custom inspectors to make the rest of the team’s work easier. Both games were released on Steam.',
-    'career-date-6':'07.2026 - present','career-title-6':'Own production','career-meta-6':'Unity Developer · indie',
+    'career-date-6':'07.2026 - present','career-title-6':'Own game','career-meta-6':'Unity Developer · indie',
     'career-desc-6':'I’m developing my own game - working on it solo, aiming for a demo release in January 2027. More details closer to launch.',
     'career-date-7':'09.2025 - present','career-title-7':'PHU Ewa Mądrzak','career-meta-7':'IT Specialist · Raszków',
     'career-desc-7':'Servicing, maintenance, and diagnostics of computer hardware. Supporting staff with computers and software, and preparing Excel spreadsheets.',
@@ -176,28 +179,28 @@
     'p-quickload-about':'Testing a single scene in Unity usually means manually replaying the whole startup flow first - spinning up the Init Scene, managers, and DontDestroyOnLoad objects before you even reach what you actually want to check.',
     'p-quickload-about-2':'QuickLoad automates this - one click starts Play Mode from any scene.',
     'p-quickload-role':'I designed and built the whole tool - from the editor toolbar extension to Multiplayer Play Mode support.',
-    'p9-about':'Testing a single method in a built game usually requires a separate debug panel or another build with added test code. Runtime Inspector is a slide-out developer console that runs inside the game build - any method becomes a strongly-typed command you can call without writing a dedicated panel.',
+    'p9-about':'Testing a single method in a built game usually requires a separate debug panel or another build with added test code. Runtime Inspector is a slide-out developer console that runs inside the game build - any method becomes a strongly typed command you can call without writing a dedicated panel.',
     'p9-role':'I’m designing and building the whole tool. Choosing reflection over IL weaving was deliberate - I also built a Mono.Cecil version, but this isn’t a hot path, and one consistent system is easier to maintain. Debug-only methods are protected from IL2CPP stripping with a <code>[Preserve]</code> attribute.',
-    'p8-about':'As a Unity project grows, systems start depending on each other - through manager references, singletons, and hand-written interfaces. Simply Signals replaces them with one strongly-typed communication API, with no direct references and no memory allocations.',
+    'p8-about':'As a Unity project grows, systems start depending on each other - through manager references, singletons, and hand-written interfaces. Simply Signals replaces them with one strongly typed communication API, with no direct references and no memory allocations.',
     'p8-role':'I’m designing and building the whole system. The public API is generated by a Roslyn Source Generator, and Mono.Cecil automatically adds receiver registration in <code>Awake</code>/<code>OnDestroy</code>.',
     'p3-about':'You defend a path from waves of enemies by placing and upgrading defense turrets. The game was built by a four-person team as a university project.',
-    'p3-role':'I was the gameplay programmer. We worked fully by SCRUM - short sprints, stand-ups, retrospectives, planning.',
+    'p3-role':'I was the gameplay programmer. We followed SCRUM throughout - short sprints, stand-ups, retrospectives, planning.',
         'p12-features':'<li>Generating collection routes in GPX format.</li><li>Point-by-point navigation along the planned route - no manual stop-by-stop planning.</li>',
     'p10-features':'<li><strong>Anchor Converter</strong> - turns UI elements into screen-relative anchors.</li><li><strong>Font Auto-Size Converter</strong> - unifies text scaling across resolutions.</li><li><strong>Interface Drawer</strong> - draws interfaces in the Inspector, something Unity can’t do out of the box.</li>',
     'p-quickload-features':'<li><strong>Working scene restoration</strong> - on exiting Play Mode, the editor automatically restores the set of scenes that were open before it started.</li><li><strong>Init Scene as the entry point</strong> - the initialization scene creates shared systems (managers, services) and is unloaded once the target scene loads. Only objects marked DontDestroyOnLoad remain in memory.</li><li><strong>Multiplayer Play Mode support</strong> - virtual player instances (editor clones) go through the same initialization process, so each one has the full set of shared systems.</li><li><strong>Configuration validation</strong> - a missing Init Scene in the project settings is reported in the console along with instructions to fix it, instead of causing silent failures.</li>',
     'p9-features':'<li><strong>Call log</strong> - every command is recorded with its arguments and result, making bugs easier to reproduce and report.</li><li><strong>Nested commands</strong> - the result of one command can be passed as an argument to the next.</li><li><strong>Two command spaces</strong> - <code>/</code> for game commands (autocomplete, nesting) and <code>!</code> for tool commands (list, help, select, undo, clear), listed separately.</li><li><strong>Async and Coroutine support</strong> - methods returning <code>IEnumerator</code>/<code>Task</code> run as coroutines on a dedicated runner, with their status shown live in the log.</li><li><strong>Undo/Redo</strong> - commands marked Undoable store their state before and after execution, so a change can be reverted without restarting the scene.</li>',
     'p8-features':'<li><strong>One call</strong> - a signal is sent with <code>Signals.Send(...)</code>, regardless of assembly.</li><li><strong>Editor window</strong> - signals are declared in a dedicated window, with no hand-written interfaces.</li><li><strong>Zero allocations</strong> - sending signals puts no load on the Garbage Collector.</li>',
-    'section-about':'About','section-features':'Features','section-role':'My role',
+    'section-about':'About the project','section-features':'Features','section-role':'My role',
 
     'contact-kicker':'Contact',
     'contact-h2':'Looking for a C# developer<br>for your team?',
-    'contact-page-h1':'Let’s talk<br>about the <em>project</em>.',
-    'contact-page-sub':'Looking for a C# developer to work with - full-time, project-based, or a single commission? Pick whatever fits.',
+    'contact-page-h1':'Let’s talk<br>about your <em>project</em>.',
+    'contact-page-sub':'Looking for a C# developer to work with - full-time, project-based, or a one-off job? Pick whatever fits.',
     'contact-page-sign-off':'Have a great day - talk soon!',
-    'contact-p1':'Let\'s talk about what needs building. I usually reply within 24h.',
+    'contact-p1':'Let’s talk about what needs building. I usually reply within 24h.',
     'contact-p2':'If you’d like to talk shop or just chat about game dev in general - I’m always up for it, and if you’re nearby, we might even grab a beer.',
     'contact-p3':'I also build sites like this on commission, and teach Unity one-on-one.',
-    'contact-reference':'Reference','contact-cv-refs':'CV / References','contact-github-old-inline':'Tobiasz2817 (old account)',
+    'contact-reference':'Reference ↓','contact-cv-refs':'CV / References','contact-github-old-inline':'Tobiasz2817 (old account)',
     'contact-discord':'Discord',
     'contact-phone':'Phone','contact-location':'Location','contact-location-value':'Poznań / remote',
     'contact-github-new':'GitHub','contact-github-old':'GitHub (old)',
@@ -205,6 +208,80 @@
     'foot-github-new':'GitHub (new)','foot-github-old':'GitHub (old)',
     'contact-copyright':'© 2026 Tobiasz Mazurek',
   };
+
+  // alt / aria-label text, keyed by the Polish original - image descriptions and
+  // button labels are spread over 17 pages, so they are matched by text, not keys
+  const EN_ATTR = {
+    'Główna nawigacja':'Main navigation',
+    'Otwórz menu':'Open menu',
+    'Filtruj projekty':'Filter projects',
+    'Zamknij':'Close',
+    'Widok':'View','Widok: Software':'View: Software','Widok: Gamedev':'View: Gamedev',
+    'Przejdź do projektu Mr Toilet':'Go to the Mr Toilet project',
+    'Przejdź do kontaktu':'Go to contact',
+    'Przejdź do projektu Simply Signals (Source Generator)':'Go to the Simply Signals project (Source Generator)',
+    'Przejdź do sekcji Czym się zajmuję':'Go to the What I do section',
+    'Poprzednie zdjęcie':'Previous photo',
+    'Następne zdjęcie':'Next photo',
+    'QuickLoad - przycisk Play w toolbarze Unity':'QuickLoad - Play button in the Unity toolbar',
+    'Nerd Simulator - grafika ze strony Steam':'Nerd Simulator - Steam store artwork',
+    'Mr Toilet - grafika ze strony Steam':'Mr Toilet - Steam store artwork',
+    'Blade River - starcie z wrogami na polanie':'Blade River - fighting enemies in a clearing',
+    'System tras - ikona projektu':'Route System - project icon',
+    'Space Defense - widok z góry na całą mapę':'Space Defense - top-down view of the whole map',
+    'Popiel - zrzut ekranu z rozgrywki':'Popiel - gameplay screenshot',
+    'Indian Lumberjack - rozgrywka, wariant leśny':'Indian Lumberjack - gameplay, forest variant',
+    'Fluffy Savior - rozgrywka, niszczenie komet':'Fluffy Savior - gameplay, destroying comets',
+    'Zrzut ekranu: CS2':'Screenshot: CS2',
+    'Zdjęcie: przy pracy':'Photo: at work',
+    'Zdjęcie: ja':'Photo: me',
+    'Struktura projektu Unity z folderem SimplySignals w Plugins':'Unity project structure with the SimplySignals folder in Plugins',
+    'Struktura projektu - foldery Plugins i Resources':'Project structure - Plugins and Resources folders',
+    'Simply Signals - struktura projektu Unity':'Simply Signals - Unity project structure',
+    'Runtime Inspector - konsola deweloperska z listą komend':'Runtime Inspector - developer console with the command list',
+    'Zdjęcie: wyjazd':'Photo: on a trip',
+    'Zdjęcie: widok z podróży':'Photo: a view from my travels',
+    'Zdjęcie: warsztat':'Photo: workshop',
+    'Zdjęcie: trzecie':'Photo: third',
+    'Zdjęcie: squash':'Photo: squash',
+    'Zdjęcie: setup do gier':'Photo: gaming setup',
+    'Zdjęcie: przy monitorze':'Photo: at the monitor',
+    'Zdjęcie: portret':'Photo: portrait',
+    'Zdjęcie: na mieście':'Photo: out in the city',
+    'Zdjęcie: na co dzień':'Photo: everyday',
+    'Zdjęcie: kod':'Photo: code',
+    'Zdjęcie: bieganie':'Photo: running',
+    'Struktura atrybutu OnValueChange z IL Weaverem':'OnValueChange attribute structure with the IL weaver',
+    'Space Defense - ekran menu głównego':'Space Defense - main menu screen',
+    'Space Defense - bliższy widok na tor wroga':'Space Defense - closer view of the enemy path',
+    'Simply Signals - zrzut ekranu 3':'Simply Signals - screenshot 3',
+    'Simply Signals - widok w inspektorze Unity':'Simply Signals - view in the Unity Inspector',
+    'Runtime Inspector - konsola deweloperska':'Runtime Inspector - developer console',
+    'Runtime Inspector - autouzupełnianie komend':'Runtime Inspector - command autocomplete',
+    'QuickLoad - ustawienia Init Scene w Project Settings':'QuickLoad - Init Scene settings in Project Settings',
+    'Popiel - ekran menu':'Popiel - menu screen',
+    'Nerd Simulator - grafika z opisu gry':'Nerd Simulator - artwork from the game description',
+    'Narzędzia edytorskie - struktura projektu':'Editor Tools - project structure',
+    'Mr Toilet - grafika z opisu gry':'Mr Toilet - artwork from the game description',
+    'Indian Lumberjack - wybór mapy':'Indian Lumberjack - map selection',
+    'Indian Lumberjack - rozgrywka, wariant nocny':'Indian Lumberjack - gameplay, night variant',
+    'Indian Lumberjack - menu główne':'Indian Lumberjack - main menu',
+    'Fluffy Savior - zrzut ekranu':'Fluffy Savior - screenshot',
+    'Fluffy Savior - ekran tytułowy':'Fluffy Savior - title screen',
+    'Blade River - walka z falą rycerzy':'Blade River - fighting a wave of knights',
+    'Blade River - ekran wczytywania':'Blade River - loading screen',
+  };
+  const PL_ATTR = Object.fromEntries(Object.entries(EN_ATTR).map(([pl, en]) => [en, pl]));
+  function applyAttrs(lang, root){
+    (root || document).querySelectorAll('[alt],[aria-label],[title]').forEach(el => {
+      ['alt', 'aria-label', 'title'].forEach(a => {
+        const v = el.getAttribute(a);
+        if(!v) return;
+        const pl = PL_ATTR[v] || v; // also copes with alts the filmstrip swaps in
+        el.setAttribute(a, lang === 'en' && EN_ATTR[pl] ? EN_ATTR[pl] : pl);
+      });
+    });
+  }
 
   let PL = null;
 
@@ -215,17 +292,18 @@
     });
   }
 
-  function applyLang(lang){
+  function applyLang(lang, remember = true){
     if(!PL) captureOriginal();
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.dataset.i18n;
       el.innerHTML = (lang === 'en' && EN[key] !== undefined) ? EN[key] : PL[key];
     });
+    applyAttrs(lang);
     document.documentElement.lang = lang;
     document.querySelectorAll('.lang-toggle button').forEach(b => {
       b.classList.toggle('active', b.dataset.lang === lang);
     });
-    try{ localStorage.setItem('site-lang', lang); }catch(e){}
+    if(remember){ try{ localStorage.setItem('site-lang', lang); }catch(e){} }
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
   }
 
@@ -233,11 +311,16 @@
     btn.addEventListener('click', () => applyLang(btn.dataset.lang));
   });
 
+  // First visit: follow the browser language - Polish browser gets PL (the
+  // pages are written in Polish), anything else gets EN. A choice made with
+  // the PL/EN switch is remembered and always wins over the browser.
   let saved = null;
   try{ saved = localStorage.getItem('site-lang'); }catch(e){}
-  if(saved !== 'pl'){ applyLang('en'); }
+  const browser = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+  const initial = saved === 'pl' || saved === 'en' ? saved : (browser.startsWith('pl') ? 'pl' : 'en');
+  if(initial === 'en') applyLang('en', !!saved);
 
-  window.__i18n = { applyLang, EN };
+  window.__i18n = { applyLang, applyAttrs, EN };
 })();
 
 /* --------------------------------------------------- CV button language */
@@ -332,6 +415,11 @@
     '<img alt="">' +
     '<button type="button" class="cover-lightbox-nav cover-lightbox-next" aria-label="Następne zdjęcie">›</button>';
   document.body.appendChild(lightbox);
+  const i18n = window.__i18n;
+  if(i18n){
+    i18n.applyAttrs(document.documentElement.lang, lightbox);
+    document.addEventListener('langchange', e => i18n.applyAttrs(e.detail.lang, lightbox));
+  }
   const lbImg = lightbox.querySelector('img');
   const closeBtn = lightbox.querySelector('.cover-lightbox-close');
   const prevBtn = lightbox.querySelector('.cover-lightbox-prev');
@@ -398,6 +486,109 @@
     if(e.key === 'ArrowLeft') step(-1);
     if(e.key === 'ArrowRight') step(1);
   });
+})();
+
+/* ------------------------------------------------- code go-to-definition
+   Hovering a linked token in the main code window (Developer, partial) pops up
+   the file it is defined in, like Ctrl+hover in Rider / Visual Studio. */
+(function(){
+  const ghosts = [...document.querySelectorAll('.code-ghost')];
+  if(!ghosts.length) return;
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const peek = win => ghosts.forEach(g => g.classList.toggle('is-peek', g === win));
+
+  // a back window is a link: Tobiasz.g.cs -> the Simply Signals card (briefly
+  // highlighted), Developer.cs -> the "What I do" section
+  function go(win){
+    const target = document.querySelector(win.dataset.go);
+    peek(null);
+    if(!target) return;
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: win.hasAttribute('data-flash') ? 'center' : 'start' });
+    if(win.hasAttribute('data-flash')){
+      target.classList.remove('is-flash');
+      void target.offsetWidth; // restart the highlight if clicked twice
+      target.classList.add('is-flash');
+      setTimeout(() => target.classList.remove('is-flash'), 1500 + (smooth ? 600 : 0));
+    }
+  }
+
+  ghosts.forEach(win => {
+    // touch: the first tap only pops the window out, the second one follows it
+    win.addEventListener('click', () => {
+      if(!canHover && !win.classList.contains('is-peek')){ peek(win); return; }
+      go(win);
+    });
+    win.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(win); }
+    });
+  });
+
+  document.querySelectorAll('.tok-link').forEach(el => {
+    const win = document.querySelector('.code-ghost-' + el.dataset.target);
+    if(!win) return;
+    if(canHover){
+      el.addEventListener('mouseenter', () => win.classList.add('is-peek'));
+      el.addEventListener('mouseleave', () => win.classList.remove('is-peek'));
+    } else {
+      el.addEventListener('click', () => peek(win.classList.contains('is-peek') ? null : win));
+    }
+  });
+
+  // touch: a tap anywhere else tucks the window back
+  if(!canHover){
+    document.addEventListener('click', e => {
+      if(!e.target.closest('.code-ghost, .tok-link')) peek(null);
+    });
+  }
+})();
+
+/* ------------------------------------------------- view: Software / Gamedev
+   The switch in the header (and in the mobile menu) sets data-variant on
+   <html>, remembers it for the tab and puts it in the URL (?for=gamedev)
+   without a reload. On the home page the heading and the hero panels swap with
+   a short fade, and the Mr Toilet clip loads and plays only while Gamedev is
+   shown (never with reduced motion). Other pages only keep the choice. */
+(function(){
+  const buttons = [...document.querySelectorAll('.variant-toggle button')];
+  if(!buttons.length) return;
+  const root = document.documentElement, hero = document.querySelector('.hero-full');
+  const fallback = buttons[0].dataset.variant;
+  const video = document.querySelector('.unity-stack video');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+
+  function apply(v){
+    root.setAttribute('data-variant', v);
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === v)));
+    if(video){
+      if(v === 'gamedev' && !still){ video.preload = 'auto'; video.play().catch(() => {}); }
+      else video.pause();
+    }
+  }
+
+  function choose(v){
+    if(v === root.getAttribute('data-variant')) return;
+    try{ sessionStorage.setItem('site-variant', v); }catch(e){}
+    const url = new URL(location.href);
+    if(v === fallback) url.searchParams.delete('for'); else url.searchParams.set('for', v);
+    history.replaceState(history.state, '', url);
+    clearTimeout(timer);
+    if(still || !hero){ apply(v); return; }
+    // fade out, swap, fade back in (~250ms in total)
+    hero.classList.add('is-switching');
+    timer = setTimeout(() => {
+      apply(v);
+      requestAnimationFrame(() => hero.classList.remove('is-switching'));
+    }, 125);
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => choose(b.dataset.variant)));
+  // a play() issued before the clip could load may be dropped - retry once it can
+  if(video) video.addEventListener('canplay', () => {
+    if(root.getAttribute('data-variant') === 'gamedev' && !still && video.paused) video.play().catch(() => {});
+  });
+  apply(root.getAttribute('data-variant') || fallback);
 })();
 
 /* ------------------------------------------------------- scroll reveal

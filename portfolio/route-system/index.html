@@ -3,11 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>System tras - Tobiasz Mazurek</title>
+<title data-i18n="title-route-system">System tras - Tobiasz Mazurek</title>
 <meta name="description" content="System tras - aplikacja transportowa generująca trasy zbiórki w formacie GPX i prowadząca kierowcę punkt po punkcie, zbudowana przez Tobiasza Mazurka na zlecenie komercyjne.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=58">
+<script>
+  // view (Software / Gamedev): ?for=<name> wins, then the choice made in this tab, then the
+  // first one. A new variant only needs adding to this list (and its markup).
+  (function(){
+    var list = ['software', 'gamedev'], v = null;
+    try{ v = new URLSearchParams(location.search).get('for'); }catch(e){}
+    if(list.indexOf(v) < 0){ try{ v = sessionStorage.getItem('site-variant'); }catch(e){} }
+    document.documentElement.setAttribute('data-variant', list.indexOf(v) < 0 ? list[0] : v);
+  })();
+</script>
+<link rel="stylesheet" href="../../styles.css?v=85">
 </head>
 <body>
 
@@ -21,6 +31,7 @@
       <a href="../../contact.html" class="nav-contact-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> <span data-i18n="nav-contact">Kontakt</span></a>
     </nav>
     <div class="header-right">
+      <div class="variant-toggle" role="group" aria-label="Widok"><button type="button" data-variant="software" aria-pressed="true" title="Widok: Software" aria-label="Widok: Software"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></button><button type="button" data-variant="gamedev" aria-pressed="false" title="Widok: Gamedev" aria-label="Widok: Gamedev"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4.1l.9 5.2a2.6 2.6 0 0 1-4.6 2.1L15.5 15h-7l-2.2 2.4a2.6 2.6 0 0 1-4.6-2.1l.9-5.2A5 5 0 0 1 7.5 6z"/><path d="M7.5 9.5v3M6 11h3"/><path d="M15.5 10.5h.01M17.5 12h.01"/></svg></button></div>
       <a class="nav-cv-btn" href="../../CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener" data-cv-link data-i18n="nav-cv">CV &#8595;</a>
       <div class="lang-toggle" role="group" aria-label="Język / Language">
         <button type="button" data-lang="pl" class="active">PL</button>
@@ -32,7 +43,10 @@
     </div>
   </div>
   <div class="mobile-menu">
-    <a class="nav-cv-btn mobile" href="../../CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener" data-cv-link data-i18n="nav-cv">CV &#8595;</a>
+    <div class="mobile-menu-top">
+      <a class="nav-cv-btn mobile" href="../../CV_Tobiasz_Mazurek.pdf" target="_blank" rel="noopener" data-cv-link data-i18n="nav-cv">CV &#8595;</a>
+      <div class="variant-toggle variant-toggle-text" role="group" aria-label="Widok"><button type="button" data-variant="software" aria-pressed="true" title="Widok: Software" aria-label="Widok: Software"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><span data-i18n="variant-software">Software</span></button><button type="button" data-variant="gamedev" aria-pressed="false" title="Widok: Gamedev" aria-label="Widok: Gamedev"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4.1l.9 5.2a2.6 2.6 0 0 1-4.6 2.1L15.5 15h-7l-2.2 2.4a2.6 2.6 0 0 1-4.6-2.1l.9-5.2A5 5 0 0 1 7.5 6z"/><path d="M7.5 9.5v3M6 11h3"/><path d="M15.5 10.5h.01M17.5 12h.01"/></svg><span data-i18n="variant-gamedev">Gamedev</span></button></div>
+    </div>
     <a href="../../projects.html" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span data-i18n="nav-projects">Projekty</span></a>
     <a href="../../about.html" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg> <span data-i18n="nav-about">O mnie</span></a>
     <a href="../../career.html" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg> <span data-i18n="nav-career">Doświadczenie</span></a>
@@ -54,7 +68,7 @@
   <div class="shell project-layout">
     <div class="project-copy">
       <p class="eyebrow" data-i18n="type-app">Aplikacja</p>
-      <h1>System tras</h1>
+      <h1 data-i18n="name-route-system">System tras</h1>
       <p class="tagline" data-i18n="card-teaser-12">Aplikacja do planowania tras i nawigacji dla kierowców.</p>
       <section class="project-section">
         <h2 data-i18n="section-about">O projekcie</h2>
@@ -138,6 +152,6 @@
   </div>
 </footer>
 
-<script src="../../script.js?v=22" defer></script>
+<script src="../../script.js?v=30" defer></script>
 </body>
 </html>
