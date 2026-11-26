@@ -33,17 +33,17 @@
     'cap-kicker':'Specialization',
     'cap-h2':'What I do.',
     'cap-gameplay-h':'Gameplay systems',
-    'cap-gameplay-p':'Gameplay loops, economy, minigames, saves, and UI - that’s how Mr Toilet and Nerd Simulator came together.',
+    'cap-gameplay-p':'In Mr Toilet and Nerd Simulator I built gameplay systems from prototype to the Steam release. At Dream Eater I designed enemy AI - decision-making logic that reacts to the player.',
     'cap-network-h':'Multiplayer & networking',
-    'cap-network-p':'Sessions, matchmaking, sync, dedicated servers - Netcode for GameObjects, PurrNet, Photon, FishNet, Unity Gaming Services.',
+    'cap-network-p':'I\'ve built multiplayer layers from scratch - sessions, matchmaking, synchronization - and in a 13-person team I set up a dedicated server plus relay and lobby with Unity Gaming Services. I\'ve worked with NGO, PurrNet, Photon and FishNet.',
     'cap-arch-h':'Code architecture',
-    'cap-arch-p':'Source Generators, IL Weaving, DI, ECS - code the whole team can understand, not just me.',
+    'cap-arch-p':'On a large project I split features into independent ECS modules. I hand repetitive code over to generators - I write my own tools with Source Generators and IL Weaving (Mono.Cecil).',
     'cap-tools-h':'Editor tooling',
-    'cap-tools-p':'Inspectors, drawers, and tools like QuickLoad that speed up the team’s day-to-day work.',
+    'cap-tools-p':'I write inspectors and drawers the whole team uses, not just me. QuickLoad (open source) cuts the scene-reload wait every time you enter Play Mode.',
     'cap-release-h':'From prototype to Steam',
-    'cap-release-p':'I’ve taken two games to launch - optimization, stability, and platform requirements.',
+    'cap-release-p':'On both games I was there from the first prototypes to launch. I know what it takes to get a game from "works on my machine" to "works for players": optimization, stability and platform requirements.',
     'cap-ai-h':'Working with AI',
-    'cap-ai-p':'Claude day to day, including in the Unity Editor via MCP - the AI knows the project context, while technical decisions stay with me.',
+    'cap-ai-p':'I work with Claude, including directly inside the Unity editor via MCP - the AI sees the scene and the project code and speeds up routine work, while architecture and technical decisions stay with me.',
     'about-page-kicker':'About','about-page-h1':'Not just <em>code</em>.',
     'about-page-sub':'What drives me at work, how I spend my free time, and what I play when I’m not coding.',
 
@@ -67,7 +67,8 @@
 
     'card-teaser-quickload':'A tool that speeds up scene reloading in Unity.',
     'side-status-quickload':'Stable','side-focus-quickload':'Unity editor tooling',
-    'side-github-btn':'View on GitHub',
+    'side-github-btn':'View on GitHub','side-code-btn':'Code on GitHub',
+    'section-how':'How it works','code-you-write':'You write','code-gen-creates':'Generator creates',
 
     'hero-loc':'open to remote / relocation',
     'hero-kicker':'Hey, great to have you here 👋',
@@ -82,7 +83,6 @@
     'hero-stat-unity':'<strong>5+</strong> years in Unity',
     'hero-stat-commercial':'<strong>2.5+</strong> years professionally',
     'hero-stat-steam':'<strong>2</strong> games on Steam',
-    'hero-stat-projects':'<strong>12</strong> projects',
     'about-stat1':'years in Unity','about-stat2':'projects','about-stat3':'titles on Steam',
 
     'roadmap-eyebrow':'Roadmap',
@@ -189,7 +189,7 @@
     'p10-features':'<li><strong>Anchor Converter</strong> - turns UI elements into screen-relative anchors.</li><li><strong>Font Auto-Size Converter</strong> - unifies text scaling across resolutions.</li><li><strong>Interface Drawer</strong> - draws interfaces in the Inspector, something Unity can’t do out of the box.</li>',
     'p-quickload-features':'<li><strong>Working scene restoration</strong> - on exiting Play Mode, the editor automatically restores the set of scenes that were open before it started.</li><li><strong>Init Scene as the entry point</strong> - the initialization scene creates shared systems (managers, services) and is unloaded once the target scene loads. Only objects marked DontDestroyOnLoad remain in memory.</li><li><strong>Multiplayer Play Mode support</strong> - virtual player instances (editor clones) go through the same initialization process, so each one has the full set of shared systems.</li><li><strong>Configuration validation</strong> - a missing Init Scene in the project settings is reported in the console along with instructions to fix it, instead of causing silent failures.</li>',
     'p9-features':'<li><strong>Call log</strong> - every command is recorded with its arguments and result, making bugs easier to reproduce and report.</li><li><strong>Nested commands</strong> - the result of one command can be passed as an argument to the next.</li><li><strong>Two command spaces</strong> - <code>/</code> for game commands (autocomplete, nesting) and <code>!</code> for tool commands (list, help, select, undo, clear), listed separately.</li><li><strong>Async and Coroutine support</strong> - methods returning <code>IEnumerator</code>/<code>Task</code> run as coroutines on a dedicated runner, with their status shown live in the log.</li><li><strong>Undo/Redo</strong> - commands marked Undoable store their state before and after execution, so a change can be reverted without restarting the scene.</li>',
-    'p8-features':'<li><strong>One call</strong> - a signal is sent with <code>Signals.Send(...)</code>, regardless of assembly.</li><li><strong>Editor window</strong> - signals are declared in a dedicated window, with no hand-written interfaces.</li><li><strong>Zero allocations</strong> - sending signals puts no load on the Garbage Collector.</li>',
+    'p8-features':'<li><strong>Declared in an interface</strong> - a signal is a method in an interface that extends <code>ISignalsSource</code>. A Source Generator turns it into its own strongly typed method, e.g. <code>Signals.OnLoadLevel(...)</code>, callable regardless of assembly.</li><li><strong>Receiving via an attribute</strong> - the receiver method is marked with a generated attribute, e.g. <code>[OnLoadLevel]</code>.</li><li><strong>Compile-time errors</strong> - signals have no string keys, so a wrong name or wrong parameters in a call fail at compile time, not at runtime.</li><li><strong>IntelliSense hints</strong> - the generated methods and attributes show up in the IDE along with the signal’s type and parameters.</li><li><strong>Zero allocations</strong> - sending signals puts no load on the Garbage Collector.</li>',
     'section-about':'About the project','section-features':'Features','section-role':'My role',
 
     'contact-kicker':'Contact',
@@ -667,6 +667,79 @@
   window.addEventListener('load', onScroll);
   if('ResizeObserver' in window) new ResizeObserver(onScroll).observe(document.body);
   check();
+})();
+
+/* ------------------------------------------------- project loop clips
+   A project gets a looping clip once images/<slug>-loop.mp4 (optionally also
+   -loop.webm) is added - the slug is the project's folder in portfolio/. A HEAD
+   request checks for the file; without it, or with reduced motion, nothing
+   changes. The clip is laid over the first screenshot, which stays underneath
+   as its poster and comes back if the clip fails to load. In the project grids
+   a clip plays only while its card is on screen. */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const script = document.querySelector('script[src*="script.js"]');
+  if(!script || !window.fetch) return;
+  const images = new URL('images/', script.src);
+  const slugOf = href => ((href || '').match(/portfolio\/([^/]+)\//) || [])[1];
+  const play = v => { const p = v.play(); if(p) p.catch(() => {}); };
+  const observer = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()))
+    : null;
+
+  function attach(img, slug, poster, onReady){
+    fetch(new URL(slug + '-loop.mp4', images), { method:'HEAD' }).then(res => {
+      if(!res.ok) return;
+      const video = document.createElement('video');
+      video.className = 'media-loop';
+      ['autoplay', 'muted', 'loop', 'playsinline'].forEach(a => video.setAttribute(a, ''));
+      video.muted = true;
+      video.preload = 'metadata';
+      video.poster = poster;
+      video.setAttribute('aria-hidden', 'true');
+      [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(([ext, type]) => {
+        const source = document.createElement('source');
+        source.src = new URL(slug + '-loop.' + ext, images).href;
+        source.type = type;
+        video.appendChild(source);
+      });
+      // the last source failing means no format could play - back to the screenshot
+      const drop = () => { if(observer) observer.unobserve(video); video.remove(); };
+      video.lastElementChild.addEventListener('error', drop);
+      video.addEventListener('error', drop);
+      img.after(video);
+      onReady(video);
+    }).catch(() => {});
+  }
+
+  // grid cards: the slug comes from the card's link to its project page
+  document.querySelectorAll('.card').forEach(card => {
+    const img = card.querySelector('.card-media img');
+    const link = card.matches('a') ? card : card.querySelector('a[href*="portfolio/"]');
+    const slug = link && slugOf(link.getAttribute('href'));
+    if(!img || !slug) return;
+    attach(img, slug, img.currentSrc || img.src, video => observer ? observer.observe(video) : play(video));
+  });
+
+  // project page: the clip stands in for the first filmstrip photo only, so
+  // picking another photo (filmstrip or lightbox) hides and pauses it
+  const slug = slugOf(location.pathname);
+  const cover = slug && document.querySelector('.project-cover');
+  const coverImg = cover && cover.querySelector('img');
+  if(!coverImg) return;
+  const strip = cover.nextElementSibling;
+  const first = strip && strip.classList.contains('filmstrip') ? strip.querySelector('button') : null;
+  const firstImg = first && first.querySelector('img');
+  attach(coverImg, slug, firstImg ? firstImg.src : coverImg.src, video => {
+    if(!first){ play(video); return; }
+    const sync = () => {
+      const on = first.classList.contains('active');
+      video.hidden = !on;
+      if(on) play(video); else video.pause();
+    };
+    new MutationObserver(sync).observe(first, { attributes:true, attributeFilter:['class'] });
+    sync();
+  });
 })();
 
 /* =========================================================================
