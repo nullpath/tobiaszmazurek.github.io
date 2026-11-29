@@ -138,3 +138,14 @@ w `EN`, strona po prostu zostawi polski tekst przy przełączeniu na EN.
       miejscach, gdzie to zdjęcie występuje (karta na stronie głównej + galeria projektu)
 - [ ] Zmiana w nagłówku/stopce → powtórz ją we wszystkich 16 plikach HTML
 - [ ] Po wgraniu zrób twarde odświeżenie w przeglądarce (Ctrl+Shift+R / Cmd+Shift+R)
+
+## Zdjęcia i wideo projektów
+
+Wrzucasz pliki do `images/`, reszta dzieje się sama:
+
+- `images/<projekt>-1.jpg`, `-2.jpg`, … - zdjęcia galerii. Usunięte znikają ze strony, nowe dochodzą na koniec.
+- `images/<folder-projektu>-loop.mp4` (+ opcjonalnie `-loop.webm`) - wideo, pierwsza miniaturka z ▶.
+- `images/<folder-projektu>-loop.jpg` - opcjonalnie: miniaturka / kadr startowy wideo.
+
+HTML i `?v=` (cache) aktualizuje `python3 _tools/sync_media.py` - odpala się sam przy każdym commicie
+(hook instaluje `sh _tools/install_hook.sh`, raz na klon repo). Przy podglądzie lokalnym odpal go ręcznie.

@@ -381,19 +381,24 @@
     if(!sib || !sib.classList.contains('project-cover')) return;
     const cover = sib.querySelector('img');
     if(!cover) return;
-    const thumbs = Array.from(filmstrip.querySelectorAll('button'));
-    if(!thumbs.length) return;
+    // thumbs are read live, so a clip thumb prepended later (project loop
+    // clips below) takes part in the same active/selection handling
+    const thumbsOf = () => Array.from(filmstrip.querySelectorAll('button'));
+    if(!thumbsOf().length) return;
 
-    function select(i){
-      const thumbImg = thumbs[i].querySelector('img');
+    function select(btn){
+      const thumbImg = btn.querySelector('img');
       cover.src = thumbImg.src;
       cover.alt = thumbImg.alt;
-      thumbs.forEach((t, ti) => t.classList.toggle('active', ti === i));
-      sib.classList.toggle('is-portrait', thumbs[i].dataset.orientation === 'portrait');
+      thumbsOf().forEach(t => t.classList.toggle('active', t === btn));
+      sib.classList.toggle('is-portrait', btn.dataset.orientation === 'portrait');
     }
-    thumbs.forEach((t, i) => t.addEventListener('click', () => select(i)));
-    const activeIndex = thumbs.findIndex(t => t.classList.contains('active'));
-    select(activeIndex >= 0 ? activeIndex : 0);
+    filmstrip.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if(btn && filmstrip.contains(btn)) select(btn);
+    });
+    const thumbs = thumbsOf();
+    select(thumbs.find(t => t.classList.contains('active')) || thumbs[0]);
   });
 })();
 
@@ -413,6 +418,7 @@
     '<button type="button" class="cover-lightbox-close" aria-label="Zamknij">✕</button>' +
     '<button type="button" class="cover-lightbox-nav cover-lightbox-prev" aria-label="Poprzednie zdjęcie">‹</button>' +
     '<img alt="">' +
+    '<video class="cover-lightbox-video" controls loop muted playsinline hidden></video>' +
     '<button type="button" class="cover-lightbox-nav cover-lightbox-next" aria-label="Następne zdjęcie">›</button>';
   document.body.appendChild(lightbox);
   const i18n = window.__i18n;
@@ -421,6 +427,7 @@
     document.addEventListener('langchange', e => i18n.applyAttrs(e.detail.lang, lightbox));
   }
   const lbImg = lightbox.querySelector('img');
+  const lbVideo = lightbox.querySelector('video');
   const closeBtn = lightbox.querySelector('.cover-lightbox-close');
   const prevBtn = lightbox.querySelector('.cover-lightbox-prev');
   const nextBtn = lightbox.querySelector('.cover-lightbox-next');
@@ -432,6 +439,15 @@
 
   function paint(){
     const thumbImg = thumbs[index].querySelector('img');
+    // the loop clip's thumb (project loop clips below) plays the clip itself
+    const clip = thumbs[index].dataset.clip;
+    lbImg.hidden = !!clip;
+    lbVideo.hidden = !clip;
+    if(clip){
+      if(lbVideo.dataset.src !== clip){ lbVideo.dataset.src = clip; lbVideo.src = clip; }
+      lbVideo.poster = thumbImg.src;
+      const p = lbVideo.play(); if(p) p.catch(() => {});
+    } else lbVideo.pause();
     lbImg.src = thumbImg.src;
     lbImg.alt = thumbImg.alt;
     if(coverImg){ coverImg.src = thumbImg.src; coverImg.alt = thumbImg.alt; }
@@ -453,12 +469,14 @@
       index = activeIndex >= 0 ? activeIndex : 0;
       paint();
     } else {
+      lbImg.hidden = false;
+      lbVideo.hidden = true;
       lbImg.src = img.src;
       lbImg.alt = img.alt;
     }
     lightbox.classList.add('open');
   }
-  function close(){ lightbox.classList.remove('open'); }
+  function close(){ lightbox.classList.remove('open'); lbVideo.pause(); }
 
   covers.forEach(cover => {
     cover.setAttribute('role', 'button');
@@ -673,9 +691,11 @@
    A project gets a looping clip once images/<slug>-loop.mp4 (optionally also
    -loop.webm) is added - the slug is the project's folder in portfolio/. A HEAD
    request checks for the file; without it, or with reduced motion, nothing
-   changes. The clip is laid over the first screenshot, which stays underneath
-   as its poster and comes back if the clip fails to load. In the project grids
-   a clip plays only while its card is on screen. */
+   changes. Optional images/<slug>-loop.jpg is the clip's poster and its
+   filmstrip thumb (otherwise the first screenshot is used). In the project
+   grids the clip is laid over the card's screenshot and plays only while the
+   card is on screen; on a project page it gets its own first filmstrip thumb.
+   If the clip fails to load, the screenshots are shown as before. */
 (function(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const script = document.querySelector('script[src*="script.js"]');
@@ -687,9 +707,16 @@
     ? new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()))
     : null;
 
-  function attach(img, slug, poster, onReady){
-    fetch(new URL(slug + '-loop.mp4', images), { method:'HEAD' }).then(res => {
-      if(!res.ok) return;
+  const exists = url => fetch(url, { method:'HEAD' }).then(res => res.ok, () => false);
+
+  // onReady(video, poster) - poster is images/<slug>-loop.jpg when that file
+  // exists (a frame picked for the clip), otherwise the given fallback photo
+  function attach(img, slug, fallbackPoster, onReady, onDrop){
+    const clipUrl = new URL(slug + '-loop.mp4', images);
+    const posterUrl = new URL(slug + '-loop.jpg', images).href;
+    Promise.all([exists(clipUrl), exists(posterUrl)]).then(([hasClip, hasPoster]) => {
+      if(!hasClip) return;
+      const poster = hasPoster ? posterUrl : fallbackPoster;
       const video = document.createElement('video');
       video.className = 'media-loop';
       ['autoplay', 'muted', 'loop', 'playsinline'].forEach(a => video.setAttribute(a, ''));
@@ -704,12 +731,16 @@
         video.appendChild(source);
       });
       // the last source failing means no format could play - back to the screenshot
-      const drop = () => { if(observer) observer.unobserve(video); video.remove(); };
+      const drop = () => {
+        if(observer) observer.unobserve(video);
+        video.remove();
+        if(onDrop) onDrop();
+      };
       video.lastElementChild.addEventListener('error', drop);
       video.addEventListener('error', drop);
       img.after(video);
-      onReady(video);
-    }).catch(() => {});
+      onReady(video, poster);
+    });
   }
 
   // grid cards: the slug comes from the card's link to its project page
@@ -721,8 +752,9 @@
     attach(img, slug, img.currentSrc || img.src, video => observer ? observer.observe(video) : play(video));
   });
 
-  // project page: the clip stands in for the first filmstrip photo only, so
-  // picking another photo (filmstrip or lightbox) hides and pauses it
+  // project page: the clip gets its own thumb at the front of the filmstrip
+  // (all photos keep their places) and starts selected. It plays only while
+  // that thumb is active; picking a photo hides and pauses it.
   const slug = slugOf(location.pathname);
   const cover = slug && document.querySelector('.project-cover');
   const coverImg = cover && cover.querySelector('img');
@@ -730,15 +762,32 @@
   const strip = cover.nextElementSibling;
   const first = strip && strip.classList.contains('filmstrip') ? strip.querySelector('button') : null;
   const firstImg = first && first.querySelector('img');
-  attach(coverImg, slug, firstImg ? firstImg.src : coverImg.src, video => {
+  let thumb = null;
+  attach(coverImg, slug, firstImg ? firstImg.src : coverImg.src, (video, poster) => {
     if(!first){ play(video); return; }
+    thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'is-clip';
+    thumb.dataset.clip = video.currentSrc || new URL(slug + '-loop.mp4', images).href;
+    thumb.setAttribute('aria-label', 'Wideo z rozgrywki');
+    const thumbImg = document.createElement('img');
+    thumbImg.src = poster;
+    thumbImg.alt = firstImg.alt;
+    thumb.appendChild(thumbImg);
+    strip.insertBefore(thumb, first);
     const sync = () => {
-      const on = first.classList.contains('active');
+      const on = thumb.classList.contains('active');
       video.hidden = !on;
       if(on) play(video); else video.pause();
     };
-    new MutationObserver(sync).observe(first, { attributes:true, attributeFilter:['class'] });
-    sync();
+    new MutationObserver(sync).observe(thumb, { attributes:true, attributeFilter:['class'] });
+    thumb.click(); // select it through the filmstrip's own handler
+  }, () => {
+    // clip failed to load - remove its thumb and fall back to the first photo
+    if(!thumb) return;
+    const wasActive = thumb.classList.contains('active');
+    thumb.remove();
+    if(wasActive) first.click();
   });
 })();
 
@@ -822,7 +871,7 @@
     const h = document.createElement('h4');
     h.textContent = 'Zdjęcia - kolejność i kadr';
     panel.appendChild(h);
-    const list = Array.from(filmstrip.querySelectorAll('button'));
+    const list = Array.from(filmstrip.querySelectorAll('button:not(.is-clip)'));
 
     function regenerate(){
       const html = list.map((btn, i) => {
