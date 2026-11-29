@@ -78,7 +78,7 @@
     'hero-scroll':'Scroll',
     'u-avail':'Now · full-time',
     'variant-software':'Software','variant-gamedev':'Gamedev',
-    'hero-cta-contact':'Get in touch','hero-cta-projects':'See projects',
+    'hero-cta-contact':'Get in touch','hero-cta-projects':'See projects','code-samples':'Code samples',
     'hero-avail':'Open to full-time roles · available immediately · Poznań / remote',
     'hero-stat-unity':'<strong>5+</strong> years in Unity',
     'hero-stat-commercial':'<strong>2.5+</strong> years professionally',
@@ -749,6 +749,8 @@
     const link = card.matches('a') ? card : card.querySelector('a[href*="portfolio/"]');
     const slug = link && slugOf(link.getAttribute('href'));
     if(!img || !slug) return;
+    // a dedicated card image (images/<slug>-hero.jpg) is meant to be seen - no clip over it
+    if(/-hero\.\w+(\?|$)/.test(img.getAttribute('src'))) return;
     attach(img, slug, img.currentSrc || img.src, video => observer ? observer.observe(video) : play(video));
   });
 

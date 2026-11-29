@@ -24,13 +24,13 @@
   // view (Software / Gamedev): ?for=<name> wins, then the choice made in this tab, then the
   // first one. A new variant only needs adding to this list (and its markup).
   (function(){
-    var list = ['software', 'gamedev'], v = null;
+    var list = ['gamedev', 'software'], v = null;
     try{ v = new URLSearchParams(location.search).get('for'); }catch(e){}
     if(list.indexOf(v) < 0){ try{ v = sessionStorage.getItem('site-variant'); }catch(e){} }
     document.documentElement.setAttribute('data-variant', list.indexOf(v) < 0 ? list[0] : v);
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=f3de3e91">
+<link rel="stylesheet" href="styles.css?v=4cd97611">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
     <div class="brand-group">
       <a class="brand" href="index.html">Tobiasz <em>Mazurek</em></a>
       <span class="brand-sep" aria-hidden="true"></span>
-      <div class="variant-toggle" role="group" aria-label="Widok"><button type="button" data-variant="software" aria-pressed="true" title="Widok: Software" aria-label="Widok: Software"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></button><button type="button" data-variant="gamedev" aria-pressed="false" title="Widok: Gamedev" aria-label="Widok: Gamedev"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4.1l.9 5.2a2.6 2.6 0 0 1-4.6 2.1L15.5 15h-7l-2.2 2.4a2.6 2.6 0 0 1-4.6-2.1l.9-5.2A5 5 0 0 1 7.5 6z"/><path d="M7.5 9.5v3M6 11h3"/><path d="M15.5 10.5h.01M17.5 12h.01"/></svg></button></div>
+      <div class="variant-toggle" role="group" aria-label="Widok"><button type="button" data-variant="gamedev" aria-pressed="true" title="Widok: Gamedev" aria-label="Widok: Gamedev"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4.1l.9 5.2a2.6 2.6 0 0 1-4.6 2.1L15.5 15h-7l-2.2 2.4a2.6 2.6 0 0 1-4.6-2.1l.9-5.2A5 5 0 0 1 7.5 6z"/><path d="M7.5 9.5v3M6 11h3"/><path d="M15.5 10.5h.01M17.5 12h.01"/></svg></button><button type="button" data-variant="software" aria-pressed="false" title="Widok: Software" aria-label="Widok: Software"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></button></div>
     </div>
     <nav class="primary-nav" aria-label="Główna nawigacja">
       <a href="projects.html" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span data-i18n="nav-projects">Projekty</span></a>
@@ -110,30 +110,35 @@
         <h3 data-i18n="career-title-6">Własna produkcja</h3>
         <span class="timeline-meta" data-i18n="career-meta-6">Unity Developer · indie</span>
         <p data-i18n="career-desc-6">Rozwijam własną, autorską produkcję - pracuję nad nią samodzielnie, demo planuję wypuścić w styczniu 2027. Więcej szczegółów zdradzę bliżej premiery.</p>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Multiplayer</span><span>FishNet</span><span>Custom Tooling</span><span>Solo Dev</span></div>
       </div>
       <div class="timeline-item">
         <span class="timeline-date" data-i18n="career-date-7">09.2025 - obecnie</span>
         <h3 data-i18n="career-title-7">PHU Ewa Mądrzak</h3>
         <span class="timeline-meta" data-i18n="career-meta-7">Specjalista IT · Raszków</span>
         <p data-i18n="career-desc-7">Serwis, konserwacja i diagnostyka sprzętu komputerowego. Wsparcie pracowników w obsłudze komputerów i oprogramowania, przygotowywanie arkuszy Excel.</p>
+        <div class="tags"><span>Hardware</span><span>Helpdesk</span><span>Excel</span></div>
       </div>
       <div class="timeline-item">
         <span class="timeline-date" data-i18n="career-date-5">04.2025 - 07.2026</span>
         <h3 data-i18n="career-title-5">Radikate</h3>
         <span class="timeline-meta" data-i18n="career-meta-5">Unity Developer · Warszawa · zdalnie</span>
         <p data-i18n="career-desc-5">Pracowałem jako programista przy <strong>Nerd Simulator</strong> i <strong>Mr Toilet</strong> - pisałem kod od prototypów po gotowe funkcjonalności, tworzyłem też własne inspektory ułatwiające pracę reszty zespołu. Obie gry zostały wydane na Steamie.</p>
+        <div class="tags"><span>Unity</span><span>C#</span><span>Gameplay</span><span>Editor Tools</span><span>Steam</span></div>
       </div>
       <div class="timeline-item">
         <span class="timeline-date" data-i18n="career-date-4">07.2024 - 07.2025</span>
         <h3 data-i18n="career-title-4">New Ance Studios</h3>
         <span class="timeline-meta" data-i18n="career-meta-4">Unity Developer · Warszawa · zdalnie</span>
         <p data-i18n="career-desc-4">Dołączyłem do 13-osobowego zespołu, w którym rozbijałem funkcjonalności w ramach większego projektu na osobne, samodzielne moduły. Zajmowałem się architekturą ECS, stawianiem serwera dedykowanego oraz warstwą sieciową w Unity - w tym Unity Gaming Services (matchmaking, relay, lobby). To właśnie tam nauczyłem się pracy przy większej, rozproszonej infrastrukturze sieciowej, nie tylko przy lokalnym multiplayerze.</p>
+        <div class="tags"><span>Unity</span><span>ECS</span><span>Networking</span><span>Dedicated Server</span><span>Unity Gaming Services</span></div>
       </div>
       <div class="timeline-item">
         <span class="timeline-date" data-i18n="career-date-3">11.2022 - 06.2023</span>
         <h3 data-i18n="career-title-3">Dream Eater Interactive</h3>
         <span class="timeline-meta" data-i18n="career-meta-3">Unity Developer · Oleśnica · zdalnie</span>
         <p data-i18n="career-desc-3">Pracowałem jako programista Unity. Odpowiadałem za warstwę multiplayer: zarządzanie sesjami, matchmaking i synchronizację danych między klientami. Zaprojektowałem i zaimplementowałem też AI przeciwników, w tym logikę decyzyjną sterującą ich zachowaniem względem gracza. Oba systemy budowałem od zera, od architektury po działającą implementację.</p>
+        <div class="tags"><span>Unity</span><span>Multiplayer</span><span>Matchmaking</span><span>AI</span><span>C#</span></div>
       </div>
     </div>
   </div>
@@ -180,6 +185,7 @@
       <div>
         <span class="label" data-i18n="contact-github-new">GitHub</span>
         <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
+        <a href="https://github.com/nullpath/code-samples" target="_blank" rel="noopener"><span data-i18n="code-samples">Próbki kodu</span> ↗</a>
       </div>
       <div>
         <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
@@ -195,6 +201,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=de24f7e0" defer></script>
+<script src="script.js?v=37096c5f" defer></script>
 </body>
 </html>

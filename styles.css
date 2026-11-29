@@ -1574,3 +1574,10 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
 @media (prefers-reduced-motion: reduce){
   .hero h1, .hero-layout > .hero-code-stack{ transition:none; }
 }
+
+/* "Wyzwanie techniczne" on project pages - problem / solution text beside the code */
+.challenge h3{ font-size:1.25rem; margin:0; }
+.challenge .code-pair-label{ margin-top:1.25rem; }
+.challenge h3 + .code-pair-label{ margin-top:1rem; }
+.challenge p:not(.code-pair-label){ color:var(--text-dim); margin-top:0.4rem; line-height:1.6; }
+.challenge code{ font-size:0.9em; color:var(--text); }

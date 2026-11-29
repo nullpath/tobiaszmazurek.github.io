@@ -24,13 +24,13 @@
   // view (Software / Gamedev): ?for=<name> wins, then the choice made in this tab, then the
   // first one. A new variant only needs adding to this list (and its markup).
   (function(){
-    var list = ['software', 'gamedev'], v = null;
+    var list = ['gamedev', 'software'], v = null;
     try{ v = new URLSearchParams(location.search).get('for'); }catch(e){}
     if(list.indexOf(v) < 0){ try{ v = sessionStorage.getItem('site-variant'); }catch(e){} }
     document.documentElement.setAttribute('data-variant', list.indexOf(v) < 0 ? list[0] : v);
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=f3de3e91">
+<link rel="stylesheet" href="styles.css?v=4cd97611">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
     <div class="brand-group">
       <a class="brand" href="index.html">Tobiasz <em>Mazurek</em></a>
       <span class="brand-sep" aria-hidden="true"></span>
-      <div class="variant-toggle" role="group" aria-label="Widok"><button type="button" data-variant="software" aria-pressed="true" title="Widok: Software" aria-label="Widok: Software"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></button><button type="button" data-variant="gamedev" aria-pressed="false" title="Widok: Gamedev" aria-label="Widok: Gamedev"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4.1l.9 5.2a2.6 2.6 0 0 1-4.6 2.1L15.5 15h-7l-2.2 2.4a2.6 2.6 0 0 1-4.6-2.1l.9-5.2A5 5 0 0 1 7.5 6z"/><path d="M7.5 9.5v3M6 11h3"/><path d="M15.5 10.5h.01M17.5 12h.01"/></svg></button></div>
+      <div class="variant-toggle" role="group" aria-label="Widok"><button type="button" data-variant="gamedev" aria-pressed="true" title="Widok: Gamedev" aria-label="Widok: Gamedev"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4.1l.9 5.2a2.6 2.6 0 0 1-4.6 2.1L15.5 15h-7l-2.2 2.4a2.6 2.6 0 0 1-4.6-2.1l.9-5.2A5 5 0 0 1 7.5 6z"/><path d="M7.5 9.5v3M6 11h3"/><path d="M15.5 10.5h.01M17.5 12h.01"/></svg></button><button type="button" data-variant="software" aria-pressed="false" title="Widok: Software" aria-label="Widok: Software"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></button></div>
     </div>
     <nav class="primary-nav" aria-label="Główna nawigacja">
       <a href="projects.html" class="active" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span data-i18n="nav-projects">Projekty</span></a>
@@ -93,7 +93,7 @@
       <div class="grid">
 
       <div class="card card-has-actions" data-group="gry">
-        <div class="card-media"><img src="images/mr-toilet-1.jpg?v=e70b0016" alt="Mr Toilet - grafika z opisu gry">
+        <div class="card-media"><img src="images/mr-toilet-hero.jpg?v=a9bbfb6b" alt="Mr Toilet - grafika z opisu gry">
           <a class="card-open card-steam" href="https://store.steampowered.com/app/3930150/Mr_Toilet/" target="_blank" rel="noopener" aria-label="Steam" title="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a>
         </div>
         <div class="card-meta">
@@ -270,6 +270,7 @@
       <div>
         <span class="label" data-i18n="contact-github-new">GitHub</span>
         <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
+        <a href="https://github.com/nullpath/code-samples" target="_blank" rel="noopener"><span data-i18n="code-samples">Próbki kodu</span> ↗</a>
       </div>
       <div>
         <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
@@ -285,6 +286,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=de24f7e0" defer></script>
+<script src="script.js?v=37096c5f" defer></script>
 </body>
 </html>

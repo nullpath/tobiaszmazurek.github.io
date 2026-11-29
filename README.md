@@ -146,6 +146,7 @@ Wrzucasz pliki do `images/`, reszta dzieje się sama:
 - `images/<projekt>-1.jpg`, `-2.jpg`, … - zdjęcia galerii. Usunięte znikają ze strony, nowe dochodzą na koniec.
 - `images/<folder-projektu>-loop.mp4` (+ opcjonalnie `-loop.webm`) - wideo, pierwsza miniaturka z ▶.
 - `images/<folder-projektu>-loop.jpg` - opcjonalnie: miniaturka / kadr startowy wideo.
+- `images/<folder-projektu>-hero.jpg` - opcjonalnie: osobny obrazek na kafelek w liście projektów (nie trafia do galerii; zastępuje wideo na kafelku).
 
 HTML i `?v=` (cache) aktualizuje `python3 _tools/sync_media.py` - odpala się sam przy każdym commicie
 (hook instaluje `sh _tools/install_hook.sh`, raz na klon repo). Przy podglądzie lokalnym odpal go ręcznie.

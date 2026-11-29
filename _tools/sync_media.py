@@ -17,8 +17,10 @@ Run from anywhere:  python3 _tools/sync_media.py
    script.js finds it on its own.
 
 2. Grid cards (index.html, projects.html)
-   If a card's photo was deleted, the card switches to its project's first
-   gallery photo.
+   images/<slug>-hero.jpg|png|webp (or <prefix>-hero...) is the card's own
+   image, shown only on the card, never in the gallery. Without one - or
+   when the card's photo was deleted - the card shows the first gallery photo.
+   A card with a -hero image shows that image instead of the loop clip.
 
 3. Cache busting
    Every local reference to images/..., script.js and styles.css gets
@@ -139,11 +141,19 @@ def sync_gallery(page):
         text = text[:cm.start('src')] + f'../../images/{first.group(1)}' + text[cm.end('src'):]
         cm = COVER.search(text)
         text = text[:cm.start('alt')] + first.group(2) + text[cm.end('alt'):]
-    return text, (first.group(1), first.group(2)) if first else None
+    return text, ((first.group(1), first.group(2), prefix) if first else None)
 
 
 # ------------------------------------------------------------ grid cards
 CARD_IMG = re.compile(r'(?P<head><div class="card-media"><img src=")(?P<src>[^"]+)(?P<mid>"[^>]*alt=")(?P<alt>[^"]*)(?P<tail>")')
+
+
+def card_hero(slug, prefix):
+    for base in dict.fromkeys((slug, prefix)):
+        for ext in PHOTO_EXT:
+            if (IMAGES / f'{base}-hero{ext}').is_file():
+                return f'{base}-hero{ext}'
+    return None
 
 
 def sync_cards(page, firsts):
@@ -151,8 +161,6 @@ def sync_cards(page, firsts):
 
     def repl(m):
         name = strip_ref(m.group('src'))
-        if (IMAGES / name).is_file():
-            return m.group(0)
         # the card's project: the card's own wrapping <a href="portfolio/<slug>/">
         # right before the photo, otherwise the first project link inside this
         # card (cards with a Steam button) - never past the next card's photo
@@ -163,7 +171,17 @@ def sync_cards(page, firsts):
         slug = wrap.group(1) if wrap else (own.group(1) if own else None)
         if slug not in firsts:
             return m.group(0)
-        new, alt = firsts[slug]
+        first, first_alt, prefix = firsts[slug]
+        # a dedicated card image wins: images/<folder>-hero.jpg or <prefix>-hero.jpg
+        hero = card_hero(slug, prefix)
+        if hero:
+            if name == hero:
+                return m.group(0)
+            new, alt = hero, m.group('alt')
+        elif (IMAGES / name).is_file() and not re.search(r'-hero\.\w+$', name):
+            return m.group(0)
+        else:
+            new, alt = first, first_alt  # photo deleted, or the -hero image removed
         log(f'{page.relative_to(ROOT)}: card {slug} {name} -> {new}')
         return f"{m.group('head')}images/{new}{m.group('mid')}{alt}{m.group('tail')}"
     return CARD_IMG.sub(repl, text)
