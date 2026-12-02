@@ -1566,12 +1566,17 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
   nav.primary-nav a:not(.nav-contact-btn) .nav-icon{ display:none; }
   .header-right{ gap:0.5rem; }
 }
-/* phones: the switch stays in the bar - 44px touch targets like the hamburger */
+/* phones: the switch stays in the bar - a pill about as tall as the name, with
+   an invisible 44px touch area around each button (no overflow:hidden, so the
+   taller hit area is not clipped; the end buttons round their own fill) */
 @media (max-width:859px){
   .brand-group{ gap:10px; flex:0 1 auto; }
   .brand-group .brand{ flex:0 1 auto; }
-  .brand-group .variant-toggle{ flex:none; }
-  .variant-toggle button{ min-height:calc(2.75rem - 2px); min-width:2.75rem; padding:0 0.5rem; }
+  .brand-group .variant-toggle{ flex:none; overflow:visible; }
+  .variant-toggle button{ position:relative; min-height:calc(1.75rem - 2px); min-width:2.25rem; padding:0 0.5rem; }
+  .variant-toggle button::after{ content:""; position:absolute; inset:-0.5rem 0; }
+  .variant-toggle button:first-child{ border-radius:999px 0 0 999px; }
+  .variant-toggle button:last-child{ border-radius:0 999px 999px 0; }
   .header-right{ margin-left:auto; }
 }
 /* narrow phones: tighter gaps, so the full name still fits */
