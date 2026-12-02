@@ -8,6 +8,16 @@
   const btn = document.querySelector('.menu-toggle');
   const menu = document.querySelector('.mobile-menu');
   if(!btn || !menu) return;
+  // phones: PL/EN sits at the top of the menu instead of the crowded bar - a
+  // copy, so the language code below wires up both toggles
+  const lang = document.querySelector('.header-right .lang-toggle');
+  if(lang){
+    const row = document.createElement('div');
+    row.className = 'mobile-lang';
+    row.innerHTML = '<span data-i18n="menu-lang">Język</span>';
+    row.appendChild(lang.cloneNode(true));
+    menu.prepend(row);
+  }
   btn.addEventListener('click', () => {
     const open = menu.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -21,7 +31,7 @@
 /* ------------------------------------------------------- PL/EN language */
 (function(){
   const EN = {
-    'tag-calisthenics':'Calisthenics','tag-running':'Running','tag-travel':'Travel','name-editor-tools':'Editor Tools','name-route-system':'Route System','title-about':'About - Tobiasz Mazurek','title-career':'Experience - Tobiasz Mazurek','title-projects':'Projects - Tobiasz Mazurek','title-contact':'Contact - Tobiasz Mazurek','title-editor-tools':'Editor Tools - Tobiasz Mazurek','title-route-system':'Route System - Tobiasz Mazurek',
+    'tag-calisthenics':'Calisthenics','tag-running':'Running','tag-travel':'Travel','name-editor-tools':'Editor Tools','name-route-system':'Route System','title-about':'About - Tobiasz Mazurek','title-career':'Experience - Tobiasz Mazurek','title-projects':'Projects - Tobiasz Mazurek','title-contact':'Contact - Tobiasz Mazurek','title-404':'Page not found - Tobiasz Mazurek','title-editor-tools':'Editor Tools - Tobiasz Mazurek','title-route-system':'Route System - Tobiasz Mazurek',
     'nav-start':'Home','nav-projects':'Projects','nav-about':'About','nav-career':'Experience',
     'nav-contact':'Contact','nav-productions':'Productions','nav-tools':'Tools','nav-games':'Games','nav-all':'All',
     'nav-software':'Software','nav-roadmap':'Roadmap','back-to-projects':'← All projects',
@@ -196,6 +206,8 @@
     'contact-h2':'Looking for a C# developer<br>for your team?',
     'contact-page-h1':'Let’s talk<br>about your <em>project</em>.',
     'contact-page-sub':'Looking for a C# developer to work with - full-time, project-based, or a one-off job? Pick whatever fits.',
+    'menu-lang':'Language','notfound-kicker':'Error 404','notfound-h1':'No such<br><em>page</em>.','notfound-home':'Home page',
+    'notfound-sub':'The link may have changed or there is a typo in the address. Go back to the home page or have a look at the projects.',
     'contact-page-sign-off':'Have a great day - talk soon!',
     'contact-p1':'Let’s talk about what needs building. I usually reply within 24h.',
     'contact-p2':'If you’d like to talk shop or just chat about game dev in general - I’m always up for it, and if you’re nearby, we might even grab a beer.',

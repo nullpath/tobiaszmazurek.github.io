@@ -38,7 +38,12 @@ body{
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  /* short pages (contact, 404): main grows, so the footer still sits at the bottom */
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
 }
+main{ flex:1 0 auto; }
 
 h1,h2,h3,h4,.display{
   font-family:'General Sans', 'Inter', sans-serif;
@@ -202,9 +207,9 @@ nav.primary-nav a.nav-contact-btn svg{ width:0.85rem; height:0.85rem; flex:none;
 }
 
 /* Below 860px the primary nav is hidden and the header is just
-   brand + CV + lang toggle + hamburger - these must never wrap to a
-   second row, so force one line and shrink everything to always fit,
-   down to the narrowest phones. */
+   brand + view switch + hamburger (CV and PL/EN live in the mobile menu) -
+   these must never wrap to a second row, so force one line and shrink the
+   name to always fit, down to the narrowest phones. */
 @media (max-width:859px){
   .nav-shell{ flex-wrap:nowrap; gap:0.5rem; }
   .brand{
@@ -215,17 +220,14 @@ nav.primary-nav a.nav-contact-btn svg{ width:0.85rem; height:0.85rem; flex:none;
     flex-shrink:1;
   }
   .header-right{ gap:0.4rem; flex-shrink:0; }
-  /* every header control at least 32px tall - big enough for a thumb, and
-     still one row down to 320px */
+  /* every header control a 44px touch target, still one row down to 320px */
   .brand{ padding-block:0.4rem; }
-  .nav-cv-btn{ min-height:2rem; padding:0 0.6rem; font-size:0.75rem; }
-  .lang-toggle button{ min-height:calc(2rem - 2px); min-width:2rem; padding:0 0.5rem; font-size:0.75rem; }
-  .menu-toggle{ width:2rem; height:2rem; }
-  .menu-toggle svg{ width:1.1rem; height:1.1rem; }
+  .header-right .nav-cv-btn,
+  .header-right .lang-toggle{ display:none; }
+  .menu-toggle{ width:2.75rem; height:2.75rem; }
 }
 @media (max-width:360px){
   .brand{ font-size:0.85rem; }
-  .nav-cv-btn{ padding:0 0.5rem; font-size:0.72rem; }
 }
 
 /* mobile dropdown menu */
@@ -250,6 +252,17 @@ nav.primary-nav a.nav-contact-btn svg{ width:0.85rem; height:0.85rem; flex:none;
 .mobile-menu a .nav-icon{ width:1rem; height:1rem; flex:none; }
 .mobile-menu a.nav-contact-btn{ color:var(--accent); font-weight:600; }
 .mobile-menu a.nav-contact-btn svg{ width:1rem; height:1rem; flex:none; }
+/* PL/EN row at the top of the menu (moved here from the bar by script.js) */
+.mobile-lang{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0.5rem 1.25rem;
+  border-bottom:1px solid var(--line);
+  color:var(--text-dim);
+  font-size:0.95rem;
+}
+.mobile-lang .lang-toggle button{ min-height:calc(2.75rem - 2px); min-width:2.75rem; font-size:0.85rem; }
 @media (min-width:860px){
   .mobile-menu{ display:none !important; }
 }
@@ -926,6 +939,10 @@ footer.site-footer .footer-details span.label{ color:var(--footer-on-accent-dim)
 footer.site-footer .footer-details a,
 footer.site-footer .footer-details .footer-text{ color:var(--footer-on-accent); }
 footer.site-footer .footer-bottom{ color:var(--footer-on-accent-dim); border-top-color:rgba(14,22,19,0.25); }
+/* contact and 404 pages: no contact block above the copyright line, so no
+   divider and no extra space above it */
+footer.site-footer:has(> .footer-bottom:first-child){ padding-top:1.5rem; }
+footer.site-footer > .footer-bottom:first-child{ margin-top:0; padding-top:0; border-top:none; }
 .footer-grid{
   display:grid;
   grid-template-columns:1fr;
@@ -1549,22 +1566,20 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
   nav.primary-nav a:not(.nav-contact-btn) .nav-icon{ display:none; }
   .header-right{ gap:0.5rem; }
 }
-/* phones: the switch stays in the bar - buttons as tall as the other header
-   controls, a little narrower */
+/* phones: the switch stays in the bar - 44px touch targets like the hamburger */
 @media (max-width:859px){
   .brand-group{ gap:10px; flex:0 1 auto; }
   .brand-group .brand{ flex:0 1 auto; }
   .brand-group .variant-toggle{ flex:none; }
-  .variant-toggle button{ min-height:calc(2rem - 2px); padding:0 0.5rem; }
+  .variant-toggle button{ min-height:calc(2.75rem - 2px); min-width:2.75rem; padding:0 0.5rem; }
   .header-right{ margin-left:auto; }
 }
-/* narrow phones: every control a little tighter, so the full name still fits */
+/* narrow phones: tighter gaps, so the full name still fits */
 @media (max-width:429px){
   .nav-shell{ padding-inline:1rem; gap:0.4rem; }
   .brand-group{ gap:8px; }
   .header-right{ gap:0.3rem; }
   .variant-toggle button{ padding:0 0.4rem; }
-  .nav-cv-btn{ padding:0 0.45rem; }
 }
 @media (max-width:389px){
   .brand-sep{ display:none; }
@@ -1576,8 +1591,6 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
   .brand-group{ gap:4px; }
   .header-right{ gap:0.2rem; }
   .variant-toggle button{ padding:0 0.25rem; }
-  .nav-cv-btn{ padding:0 0.35rem; }
-  .lang-toggle button{ min-width:1.6rem; padding:0 0.3rem; }
 }
 /* Simply Signals "Jak to działa": two of the hero's code windows, side by side
    on desktop and stacked on phones */
