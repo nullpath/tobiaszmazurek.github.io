@@ -77,7 +77,7 @@ kadrować - kafelki w gridzie i galerii same dopasowują kadr (`object-fit: cove
 | Indian Lumberjack | `indian-lumberjack-1.jpg` … `indian-lumberjack-4.jpg` |
 | Blade River | `blade-river-1.jpg` … `blade-river-3.jpg` |
 | Space Defense | `space-defense-1.jpg` … `space-defense-3.jpg` |
-| Fluffy Savior | `fluffy-saviour-1.jpg` … `fluffy-saviour-3.jpg` |
+| Fluffy Savior | `fluffy-saviour-1.jpg`, `fluffy-saviour-2.jpg` |
 | Popiel | `popiel-1.jpg`, `popiel-2.jpg` |
 | System tras | - (brak zdjęć, okładka = ikona SVG) |
 | To moja działka (o mnie 1/3) | `to-moja-dzialka-1.jpg` … `to-moja-dzialka-4.jpg` |
