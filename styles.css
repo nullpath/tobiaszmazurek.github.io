@@ -654,6 +654,16 @@ nav.primary-nav a.nav-contact-btn svg{ width:0.85rem; height:0.85rem; flex:none;
   color:var(--text);
 }
 .card-open svg{ width:1rem; height:1rem; }
+/* preview clip laid over the card's image (script.js) - same box, crop and
+   corners; hidden until it actually plays, the corner button stays on top */
+.card-preview{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  border-radius:inherit; pointer-events:none;
+  opacity:0; transition:opacity .2s ease, transform .35s ease;
+}
+.card-preview.is-playing{ opacity:1; }
+.card:hover .card-media .card-preview{ transform:scale(1.04); }
+.card-media .card-open{ z-index:1; }
 .card-meta{ padding:1.25rem 0.15rem 0.4rem; }
 .card-meta .eyebrow{
   font-size:0.75rem;
@@ -1062,6 +1072,20 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
 }
 .project-cover img{ width:100%; height:100%; object-fit:cover; }
 .project-cover{ position:relative; }
+/* trailer in the gallery (script.js): the YouTube still gets a big play
+   button, clicking it swaps in the player in the same box and corners */
+.project-cover.is-video{ cursor:pointer; }
+.cover-play{
+  display:none; position:absolute; inset:0; margin:auto;
+  width:4.5rem; height:4.5rem; border:0; border-radius:50%;
+  background:rgba(14,15,17,0.72); color:var(--text);
+  place-items:center; cursor:pointer;
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.cover-play svg{ width:1.9rem; height:1.9rem; margin-left:0.2rem; }
+.project-cover.is-video .cover-play{ display:grid; }
+.project-cover.is-video:hover .cover-play{ background:var(--accent); color:#0E0F11; transform:scale(1.06); }
+.cover-trailer{ position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; object-fit:contain; }
 /* looping clip laid over a project's first screenshot (script.js) - same box
    and crop; the screenshot stays underneath as its poster and fallback */
 .media-loop{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
@@ -1156,9 +1180,9 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
 .filmstrip button:last-child{ margin-right:auto; }
 .filmstrip button.active{ border-color:var(--accent); }
 .filmstrip img{ width:100%; height:100%; object-fit:cover; display:block; }
-/* the project's loop clip thumb (script.js) - a play badge marks it as video */
-.filmstrip button.is-clip{ position:relative; }
-.filmstrip button.is-clip::after{
+/* the project's loop clip / trailer thumb (script.js) - a play badge marks it as video */
+.filmstrip button.is-clip, .filmstrip button.is-trailer{ position:relative; }
+.filmstrip button.is-clip::after, .filmstrip button.is-trailer::after{
   content:''; position:absolute; top:50%; left:50%;
   width:1.6rem; height:1.6rem; transform:translate(-50%, -50%);
   border-radius:50%; background:rgba(8,9,10,0.6);
@@ -1488,6 +1512,9 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
 .v-only{ display:none; }
 [data-variant="software"] .v-only[data-for="software"],
 [data-variant="gamedev"] .v-only[data-for="gamedev"]{ display:inline; }
+/* home page project cards: one slot shows a different project per view */
+[data-variant="gamedev"] .card[data-for="software"],
+[data-variant="software"] .card[data-for="gamedev"]{ display:none; }
 /* the view switch: a pill like the PL/EN toggle - icons only in the header,
    with text at the top of the mobile menu */
 .variant-toggle{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }

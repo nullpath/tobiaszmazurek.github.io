@@ -29,8 +29,9 @@ pełnymi danymi kontaktowymi (`id="kontakt"`) jest identyczna i obecna na każde
 nie tylko na `contact.html`.
 
 **Które 6 projektów pokazuje się na stronie głównej:** ustawione na sztywno w kodzie
-(`index.html`, sekcja `#projekty`) - obecnie Simply Signals, QuickLoad, Mr Toilet,
-Nerd Simulator, Indian Lumberjack, Blade River. Żeby to zmienić, podmień który
+(`index.html`, sekcja `#projekty`) - obecnie Mr Toilet, Nerd Simulator,
+Simply Signals, QuickLoad, Indian Lumberjack (widok Gamedev) / System tras (widok Software),
+Blade River. Karta z `data-for="gamedev"` / `data-for="software"` pokazuje się tylko w tym widoku. Żeby to zmienić, podmień który
 `<a class="card">` tam jest (treść skopiuj z `projects.html`, gdzie są wszystkie 12).
 
 Każda podstrona w `portfolio/<slug>/` linkuje do `../../styles.css`, `../../script.js`
@@ -86,16 +87,16 @@ kadrować - kafelki w gridzie i galerii same dopasowują kadr (`object-fit: cove
 
 **Dodanie nowego zdjęcia do galerii projektu** = dodaj plik o kolejnym numerze
 (np. `mr-toilet-3.jpg`) do `images/`, a potem w `portfolio/mr-toilet/index.html`
-dopisz kolejny `<button type="button"><img src="../../images/mr-toilet-3.jpg?v=1" alt="..."></button>`
+dopisz kolejny `<button type="button"><img src="../../images/mr-toilet-3.jpg?v=8" alt="..."></button>`
 wewnątrz `<div class="gallery">`. Podmiana zdjęcia pod istniejącą nazwą/okładki karty
 na stronie głównej = wgraj plik pod tą samą nazwą do `images/`.
 
 ### Cache-busting
 
-Zdjęcia projektów mają w kodzie dopisek `?v=1` na końcu adresu (np. `mr-toilet-1.jpg?v=1`).
-Jeśli podmienisz zdjęcie pod tą samą nazwą w przyszłości, zmień `?v=1` na `?v=2` **w
-każdym miejscu, gdzie to zdjęcie występuje** - może to być i karta na stronie głównej,
-i galeria na podstronie projektu - inaczej przeglądarki odwiedzających mogą pokazać
+Każdy lokalny plik w HTML (zdjęcia, wideo, `styles.css`, `script.js`) ma na końcu adresu
+ten sam numer wersji, np. `?v=8`. Gdy podmienisz zdjęcie lub wideo pod tą samą nazwą albo
+zmienisz CSS/JS, **zwiększ ten numer we wszystkich plikach HTML naraz** (`?v=8` → `?v=9`,
+np. przez "Zamień w plikach" w edytorze). Inaczej przeglądarki odwiedzających mogą pokazać
 starą wersję z pamięci podręcznej.
 
 ## 2. Ikony sekcji (`images/icons/`)
@@ -134,19 +135,20 @@ w `EN`, strona po prostu zostawi polski tekst przy przełączeniu na EN.
 
 - [ ] Nazwa pliku zgodna z tabelą wyżej (wielkość liter też ma znaczenie)
 - [ ] Zdjęcia projektów → `images/`, ikony → `images/icons/`
-- [ ] Przy podmianie zdjęcia pod tą samą nazwą → zwiększ `?v=1` → `?v=2` we wszystkich
-      miejscach, gdzie to zdjęcie występuje (karta na stronie głównej + galeria projektu)
+- [ ] Przy podmianie pliku pod tą samą nazwą (lub zmianie CSS/JS) → zwiększ `?v=` o 1 we wszystkich plikach HTML
 - [ ] Zmiana w nagłówku/stopce → powtórz ją we wszystkich 16 plikach HTML
 - [ ] Po wgraniu zrób twarde odświeżenie w przeglądarce (Ctrl+Shift+R / Cmd+Shift+R)
 
 ## Zdjęcia i wideo projektów
 
-Wrzucasz pliki do `images/`, reszta dzieje się sama:
+Wrzucasz pliki do `images/` i `images/`:
 
-- `images/<projekt>-1.jpg`, `-2.jpg`, … - zdjęcia galerii. Usunięte znikają ze strony, nowe dochodzą na koniec.
+- `images/<projekt>-1.jpg`, `-2.jpg`, … - zdjęcia galerii. Dzieje się samo: zdjęcie, którego pliku nie ma, znika z galerii, a kolejne numery po ostatnim (np. `-4.jpg`, `-5.jpg`) same się dopisują.
 - `images/<folder-projektu>-loop.mp4` (+ opcjonalnie `-loop.webm`) - wideo, pierwsza miniaturka z ▶.
 - `images/<folder-projektu>-loop.jpg` - opcjonalnie: miniaturka / kadr startowy wideo.
-- `images/<folder-projektu>-hero.jpg` - opcjonalnie: osobny obrazek na kafelek w liście projektów (nie trafia do galerii; zastępuje wideo na kafelku).
+- `images/<projekt>-preview.jpg` - obrazek karty (widoczny, zanim ruszy preview wideo). Jeśli go nie ma, karta pokazuje zdjęcie zapasowe (`data-fallback`, zwykle `-1.jpg`). Nie trafia do galerii.
 
-HTML i `?v=` (cache) aktualizuje `python3 _tools/sync_media.py` - odpala się sam przy każdym commicie
-(hook instaluje `sh _tools/install_hook.sh`, raz na klon repo). Przy podglądzie lokalnym odpal go ręcznie.
+- `videos/<nazwa>-preview.mp4` - krótki klip na karcie (po najechaniu / na telefonie przy 60% widoczności).
+- `videos/<nazwa>-trailer.mp4` - dłuższy trailer, pierwsza pozycja galerii z ▶ (jeśli plik jest). Mr Toilet i Nerd Simulator mają trailer z YouTube.
+- `videos/<nazwa>-trailer.jpg` - opcjonalnie: miniaturka trailera. Bez niej miniaturką jest klatka z samego filmu.
+- Nazwy: `mr-toilet`, `nerd-simulator`, `blade-river`, `indian-lumberjack`, `fluffy-savior`, `popiel`, `space-defense`.

@@ -386,19 +386,152 @@
     const thumbsOf = () => Array.from(filmstrip.querySelectorAll('button'));
     if(!thumbsOf().length) return;
 
+    // a trailer thumb (.is-trailer) is either a YouTube video (data-yt="<id>",
+    // its still as the image) or a local file (data-video="<url>", the first
+    // photo as the image). Selected, the cover shows that image with a play
+    // button; the player exists only after play is clicked and is removed on
+    // any other pick, which also stops it.
+    const stopTrailer = () => { const p = sib.querySelector('.cover-trailer'); if(p) p.remove(); };
+    function playTrailer(){
+      const active = filmstrip.querySelector('button.active');
+      if(!active || !active.classList.contains('is-trailer') || sib.querySelector('.cover-trailer')) return;
+      let player;
+      if(active.dataset.yt){
+        player = document.createElement('iframe');
+        player.src = 'https://www.youtube-nocookie.com/embed/' + active.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        player.title = cover.alt;
+        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        player.allowFullscreen = true;
+      } else {
+        player = document.createElement('video');
+        ['controls', 'autoplay', 'playsinline'].forEach(a => player.setAttribute(a, ''));
+        player.poster = cover.src;
+        player.src = active.dataset.video;
+      }
+      player.className = 'cover-trailer';
+      sib.appendChild(player);
+    }
+    let playBtn = null;
+    function addPlayButton(){
+      if(playBtn) return;
+      playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'cover-play';
+      playBtn.setAttribute('aria-label', 'Trailer');
+      playBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+      sib.appendChild(playBtn);
+      // the whole still starts the trailer (the lightbox skips video covers)
+      sib.addEventListener('click', () => { if(sib.classList.contains('is-video')) playTrailer(); });
+    }
+    if(filmstrip.querySelector('.is-trailer')) addPlayButton();
+
     function select(btn){
       const thumbImg = btn.querySelector('img');
+      stopTrailer();
       cover.src = thumbImg.src;
       cover.alt = thumbImg.alt;
       thumbsOf().forEach(t => t.classList.toggle('active', t === btn));
       sib.classList.toggle('is-portrait', btn.dataset.orientation === 'portrait');
+      sib.classList.toggle('is-video', btn.classList.contains('is-trailer'));
     }
     filmstrip.addEventListener('click', e => {
       const btn = e.target.closest('button');
       if(btn && filmstrip.contains(btn)) select(btn);
     });
+    // the gallery follows the images/ folder: a photo whose file is gone drops
+    // out, and on project pages numbered photos added after the last one
+    // (<prefix>-4.jpg, -5.jpg...) are appended - renaming, removing or adding
+    // a file needs no change in the HTML
+    function drop(btn){
+      if(!btn.isConnected) return;
+      const wasActive = btn.classList.contains('active');
+      btn.remove();
+      const rest = thumbsOf();
+      if(wasActive && rest.length) select(rest[0]);
+    }
+    const watch = btn => {
+      const img = btn.querySelector('img');
+      if(img.complete && img.naturalWidth === 0) return false;
+      img.addEventListener('error', () => drop(btn));
+      return true;
+    };
+    thumbsOf().forEach(btn => { if(!watch(btn)) btn.remove(); });
+    if(!thumbsOf().length) return;
     const thumbs = thumbsOf();
     select(thumbs.find(t => t.classList.contains('active')) || thumbs[0]);
+
+    const photoRe = /^(.*\/)?([\w-]+?)-(\d+)\.(?:jpe?g|png|webp)(\?.*)?$/;
+    const numbered = thumbs.map(b => b.querySelector('img').getAttribute('src').match(photoRe)).filter(Boolean);
+    if(window.fetch && numbered.length && /\/portfolio\//.test(location.pathname)){
+      const [, dir = '', prefix, , query = ''] = numbered[0];
+      const title = (document.querySelector('h1') || {}).textContent || prefix;
+      const head = url => fetch(url, { method:'HEAD' }).then(res => res.ok, () => false);
+      const find = n => ['jpg', 'png', 'webp'].reduce((p, ext) => p.then(hit => hit ||
+        head(dir + prefix + '-' + n + '.' + ext + query).then(ok => ok && dir + prefix + '-' + n + '.' + ext + query)), Promise.resolve(false));
+      const next = n => find(n).then(src => {
+        if(!src) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = title + (document.documentElement.lang === 'en' ? ' - screenshot ' : ' - zrzut ekranu ') + n;
+        btn.appendChild(img);
+        filmstrip.appendChild(btn);
+        watch(btn);
+        return next(n + 1);
+      });
+      next(Math.max(...numbered.filter(m => m[2] === prefix).map(m => +m[3])) + 1);
+    }
+
+    // data-trailer="<url>" on the filmstrip: once a HEAD request finds the
+    // file, its thumb goes first and starts selected; without it nothing changes.
+    // The thumb / cover still is <same name>.jpg next to the video when that
+    // file exists, otherwise a frame grabbed from the video itself (the first
+    // photo if even that fails).
+    const trailer = filmstrip.dataset.trailer;
+    const exists = url => fetch(url, { method:'HEAD' }).then(res => res.ok, () => false);
+    function grabFrame(src){
+      return new Promise(resolve => {
+        const v = document.createElement('video');
+        const done = url => { clearTimeout(timer); v.removeAttribute('src'); v.load(); resolve(url); };
+        const timer = setTimeout(() => done(null), 8000);
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = 'auto';
+        // a frame a little way in - trailers often open on black
+        v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(3, (v.duration || 4) / 4); }, { once:true });
+        v.addEventListener('seeked', () => {
+          try{
+            const c = document.createElement('canvas');
+            c.width = v.videoWidth;
+            c.height = v.videoHeight;
+            c.getContext('2d').drawImage(v, 0, 0);
+            done(c.toDataURL('image/jpeg', 0.85));
+          }catch(e){ done(null); }
+        }, { once:true });
+        v.addEventListener('error', () => done(null), { once:true });
+        v.src = src;
+      });
+    }
+    if(trailer && window.fetch) exists(trailer).then(ok => {
+      if(!ok) return;
+      const still = trailer.replace(/\.\w+(\?|$)/, '.jpg$1');
+      return exists(still).then(has => has ? still : grabFrame(trailer)).then(src => {
+        const first = filmstrip.querySelector('button');
+        const firstImg = first.querySelector('img');
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'is-trailer';
+        thumb.dataset.video = trailer;
+        const img = document.createElement('img');
+        img.src = src || firstImg.src;
+        img.alt = (document.querySelector('h1') || {}).textContent + ' - trailer';
+        thumb.appendChild(img);
+        filmstrip.insertBefore(thumb, first);
+        addPlayButton();
+        select(thumb);
+      });
+    });
   });
 })();
 
@@ -460,7 +593,8 @@
     coverEl = cover;
     coverImg = cover.querySelector('img');
     const filmstrip = cover.nextElementSibling;
-    thumbs = (filmstrip && filmstrip.classList.contains('filmstrip')) ? Array.from(filmstrip.querySelectorAll('button')) : [];
+    // trailer thumbs play in the cover itself, so the lightbox skips them
+    thumbs = (filmstrip && filmstrip.classList.contains('filmstrip')) ? Array.from(filmstrip.querySelectorAll('button:not(.is-trailer)')) : [];
     const multi = thumbs.length > 1;
     prevBtn.style.display = multi ? '' : 'none';
     nextBtn.style.display = multi ? '' : 'none';
@@ -483,9 +617,10 @@
     cover.setAttribute('tabindex', '0');
     cover.addEventListener('click', () => {
       const img = cover.querySelector('img');
-      if(img) open(cover, img);
+      if(img && !cover.classList.contains('is-video')) open(cover, img);
     });
     cover.addEventListener('keydown', (e) => {
+      if(cover.classList.contains('is-video')) return;
       if(e.key === 'Enter' || e.key === ' '){
         e.preventDefault();
         const img = cover.querySelector('img');
@@ -687,6 +822,40 @@
   check();
 })();
 
+/* ------------------------------------------------- card preview clips
+   A card with <video class="card-preview"> (videos/<name>-preview.mp4) shows
+   its image until the clip plays. With a mouse the clip restarts on hover and
+   stops on leave; on touch screens it plays while at least 60% of the card is
+   visible and stops once the card leaves the screen. The file is fetched only
+   on the first hover / appearance (preload="none"); always muted. */
+(function(){
+  const videos = [...document.querySelectorAll('.card-preview')];
+  if(!videos.length) return;
+  videos.forEach(v => {
+    v.muted = true;
+    v.addEventListener('playing', () => v.classList.add('is-playing'));
+  });
+  const play = v => { const p = v.play(); if(p) p.catch(() => {}); };
+  const stop = v => { v.pause(); v.classList.remove('is-playing'); };
+
+  if(window.matchMedia('(hover: hover)').matches){
+    videos.forEach(v => {
+      const card = v.closest('.card');
+      card.addEventListener('mouseenter', () => { v.currentTime = 0; play(v); });
+      card.addEventListener('mouseleave', () => stop(v));
+    });
+    return;
+  }
+
+  if(!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target.querySelector('.card-preview');
+    if(e.intersectionRatio >= 0.6) play(v);
+    else if(!e.isIntersecting) stop(v);
+  }), { threshold:[0, 0.6] });
+  videos.forEach(v => observer.observe(v.closest('.card')));
+})();
+
 /* ------------------------------------------------- project loop clips
    A project gets a looping clip once images/<slug>-loop.mp4 (optionally also
    -loop.webm) is added - the slug is the project's folder in portfolio/. A HEAD
@@ -748,7 +917,7 @@
     const img = card.querySelector('.card-media img');
     const link = card.matches('a') ? card : card.querySelector('a[href*="portfolio/"]');
     const slug = link && slugOf(link.getAttribute('href'));
-    if(!img || !slug) return;
+    if(!img || !slug || card.querySelector('.card-preview')) return;
     // a dedicated card image (images/<slug>-hero.jpg) is meant to be seen - no clip over it
     if(/-hero\.\w+(\?|$)/.test(img.getAttribute('src'))) return;
     attach(img, slug, img.currentSrc || img.src, video => observer ? observer.observe(video) : play(video));
@@ -762,6 +931,8 @@
   const coverImg = cover && cover.querySelector('img');
   if(!coverImg) return;
   const strip = cover.nextElementSibling;
+  // a gallery that opens with a trailer keeps it first - no loop clip there
+  if(strip && (strip.matches('[data-trailer]') || strip.querySelector('.is-trailer'))) return;
   const first = strip && strip.classList.contains('filmstrip') ? strip.querySelector('button') : null;
   const firstImg = first && first.querySelector('img');
   let thumb = null;

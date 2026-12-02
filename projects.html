@@ -30,7 +30,7 @@
     document.documentElement.setAttribute('data-variant', list.indexOf(v) < 0 ? list[0] : v);
   })();
 </script>
-<link rel="stylesheet" href="styles.css?v=4cd97611">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -93,7 +93,10 @@
       <div class="grid">
 
       <div class="card card-has-actions" data-group="gry">
-        <div class="card-media"><img src="images/mr-toilet-hero.jpg?v=a9bbfb6b" alt="Mr Toilet - grafika z opisu gry">
+        <div class="card-media"><img src="images/mr-toilet-preview.jpg?v=11" data-fallback="images/mr-toilet-1.jpg?v=11" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Mr Toilet - grafika z opisu gry">
+          <video class="card-preview" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="videos/mr-toilet-preview.mp4?v=11" type="video/mp4">
+          </video>
           <a class="card-open card-steam" href="https://store.steampowered.com/app/3930150/Mr_Toilet/" target="_blank" rel="noopener" aria-label="Steam" title="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a>
         </div>
         <div class="card-meta">
@@ -104,7 +107,10 @@
       </div>
 
       <div class="card card-has-actions" data-group="gry">
-        <div class="card-media"><img src="images/nerd-simulator-1.jpg?v=aa2eb771" alt="Nerd Simulator - grafika ze strony Steam">
+        <div class="card-media"><img src="images/nerd-simulator-preview.jpg?v=11" data-fallback="images/nerd-simulator-2.jpg?v=11" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Nerd Simulator - grafika ze strony Steam">
+          <video class="card-preview" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="videos/nerd-simulator-preview.mp4?v=11" type="video/mp4">
+          </video>
           <a class="card-open card-steam" href="https://store.steampowered.com/app/3128220/Nerd_Simulator/" target="_blank" rel="noopener" aria-label="Steam" title="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a>
         </div>
         <div class="card-meta">
@@ -115,7 +121,10 @@
       </div>
 
       <a class="card" data-group="gry" href="portfolio/indian-lumberjack/">
-        <div class="card-media"><img src="images/indian-lumberjack-1.jpg?v=d7879faa" alt="Indian Lumberjack - rozgrywka, wariant leśny">
+        <div class="card-media"><img src="images/indian-lumberjack-preview.jpg?v=11" data-fallback="images/indian-lumberjack-2.jpg?v=11" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Indian Lumberjack - rozgrywka, wariant leśny">
+          <video class="card-preview" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="videos/indian-lumberjack-preview.mp4?v=11" type="video/mp4">
+          </video>
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -126,7 +135,10 @@
       </a>
 
       <a class="card" data-group="gry" href="portfolio/blade-river/">
-        <div class="card-media"><img src="images/blade-river-1.jpg?v=d41ba8ad" alt="Blade River - starcie z wrogami na polanie">
+        <div class="card-media"><img src="images/blade-river-preview.jpg?v=11" data-fallback="images/blade-river-1.jpg?v=11" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Blade River - starcie z wrogami na polanie">
+          <video class="card-preview" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="videos/blade-river-preview.mp4?v=11" type="video/mp4">
+          </video>
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -137,7 +149,10 @@
       </a>
 
       <a class="card" data-group="gry" href="portfolio/space-defense/">
-        <div class="card-media"><img src="images/space-defense-1.jpg?v=53ceda38" alt="Space Defense - widok z góry na całą mapę">
+        <div class="card-media"><img src="images/space-defense-preview.jpg?v=11" data-fallback="images/space-defense-1.jpg?v=11" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Space Defense - widok z góry na całą mapę">
+          <video class="card-preview" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="videos/space-defense-preview.mp4?v=11" type="video/mp4">
+          </video>
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -148,7 +163,10 @@
       </a>
 
       <a class="card" data-group="gry" href="portfolio/fluffy-saviour/">
-        <div class="card-media"><img src="images/fluffy-saviour-1.jpg?v=0802984d" alt="Fluffy Savior - rozgrywka, niszczenie komet">
+        <div class="card-media"><img src="images/fluffy-saviour-preview.jpg?v=11" data-fallback="images/fluffy-saviour-1.jpg?v=11" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Fluffy Savior - rozgrywka, niszczenie komet">
+          <video class="card-preview" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="videos/fluffy-savior-preview.mp4?v=11" type="video/mp4">
+          </video>
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -159,7 +177,10 @@
       </a>
 
       <a class="card" data-group="gry" href="portfolio/popiel/">
-        <div class="card-media"><img src="images/popiel-1.jpg?v=ba5cb492" alt="Popiel - zrzut ekranu z rozgrywki">
+        <div class="card-media"><img src="images/popiel-preview.jpg?v=11" data-fallback="images/popiel-1.jpg?v=11" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Popiel - ekran menu">
+          <video class="card-preview" muted loop playsinline preload="none" aria-hidden="true">
+            <source src="videos/popiel-preview.mp4?v=11" type="video/mp4">
+          </video>
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -177,7 +198,7 @@
       <div class="grid">
 
       <a class="card" data-group="narzedzia" href="portfolio/simply-signals/">
-        <div class="card-media"><img src="images/simply-signals-1.jpg?v=335ec9af" alt="Simply Signals - struktura projektu Unity">
+        <div class="card-media"><img src="images/simply-signals-1.jpg?v=11" alt="Simply Signals - struktura projektu Unity">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -188,7 +209,7 @@
       </a>
 
       <a class="card" data-group="narzedzia" href="portfolio/quick-load/">
-        <div class="card-media"><img src="images/quick-load-1.jpg?v=ef24fb32" alt="QuickLoad - przycisk Play w toolbarze Unity">
+        <div class="card-media"><img src="images/quick-load-1.jpg?v=11" alt="QuickLoad - przycisk Play w toolbarze Unity">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -199,7 +220,7 @@
       </a>
 
       <a class="card" data-group="narzedzia" href="portfolio/runtime-inspector/">
-        <div class="card-media"><img src="images/runtime-inspector-1.jpg?v=877297e0" alt="Runtime Inspector - konsola deweloperska">
+        <div class="card-media"><img src="images/runtime-inspector-1.jpg?v=11" alt="Runtime Inspector - konsola deweloperska">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -210,7 +231,7 @@
       </a>
 
       <a class="card" data-group="narzedzia" href="portfolio/editor-tools/">
-        <div class="card-media"><img src="images/narzedzia-edytorskie-1.jpg?v=acd31d02" alt="Narzędzia edytorskie - struktura projektu">
+        <div class="card-media"><img src="images/narzedzia-edytorskie-1.jpg?v=11" alt="Narzędzia edytorskie - struktura projektu">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -228,7 +249,7 @@
       <div class="grid">
 
       <a class="card" data-group="oprogramowanie" href="portfolio/route-system/">
-        <div class="card-media icon-cover"><img src="images/icons/system-tras.svg?v=eec93592" alt="System tras - ikona projektu">
+        <div class="card-media icon-cover"><img src="images/icons/system-tras.svg?v=11" alt="System tras - ikona projektu">
           <span class="card-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
         </div>
         <div class="card-meta">
@@ -286,6 +307,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=37096c5f" defer></script>
+<script src="script.js?v=11" defer></script>
 </body>
 </html>
