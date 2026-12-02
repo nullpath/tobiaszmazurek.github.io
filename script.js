@@ -137,8 +137,8 @@
     'career-desc-5':'I worked as a programmer on <strong>Nerd Simulator</strong> and <strong>Mr Toilet</strong> - writing code from early prototypes through to finished features, and building custom inspectors to make the rest of the team’s work easier. Both games were released on Steam.',
     'career-date-6':'07.2026 - present','career-title-6':'Own game','career-meta-6':'Unity Developer · indie',
     'career-desc-6':'I’m developing my own game - working on it solo, aiming for a demo release in January 2027. More details closer to launch.',
-    'career-date-7':'09.2025 - present','career-title-7':'PHU Ewa Mądrzak','career-meta-7':'IT Specialist · Raszków',
-    'career-desc-7':'Servicing, maintenance, and diagnostics of computer hardware. Supporting staff with computers and software, and preparing Excel spreadsheets.',
+    'career-date-7':'09.2025 - present','career-title-7':'PHU Ewa Mądrzak','career-meta-7':'Software Developer (IT Specialist) · Raszków','tag-automation':'Automation',
+    'career-desc-7':'Designed and shipped an Android route-planning app with turn-by-turn navigation for the company’s drivers, streamlining daily route planning. Developed it in an AI-assisted workflow with Claude, owning the architecture, requirements, code review and testing. Provided hardware maintenance, diagnostics and end-user technical support.',
 
     'skills-kicker':'Skills',
     'skills-h2':'What I work with day to day',
