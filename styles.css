@@ -262,7 +262,16 @@ nav.primary-nav a.nav-contact-btn svg{ width:0.85rem; height:0.85rem; flex:none;
   color:var(--text-dim);
   font-size:0.95rem;
 }
-.mobile-lang .lang-toggle button{ min-height:calc(2.75rem - 2px); min-width:2.75rem; font-size:0.85rem; }
+/* same size as the Gamedev/Software switch in the bar, with the same
+   invisible 44px touch area around each button */
+.mobile-lang .lang-toggle{ overflow:visible; }
+.mobile-lang .lang-toggle button{
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  min-height:calc(1.75rem - 2px); min-width:2.25rem; padding:0 0.5rem; font-size:0.75rem;
+}
+.mobile-lang .lang-toggle button::after{ content:""; position:absolute; inset:-0.5rem 0; }
+.mobile-lang .lang-toggle button:first-child{ border-radius:999px 0 0 999px; }
+.mobile-lang .lang-toggle button:last-child{ border-radius:0 999px 999px 0; }
 @media (min-width:860px){
   .mobile-menu{ display:none !important; }
 }
