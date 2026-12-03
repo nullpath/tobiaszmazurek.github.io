@@ -335,17 +335,27 @@
   window.__i18n = { applyLang, applyAttrs, EN };
 })();
 
-/* --------------------------------------------------- CV button language */
+/* --------------------------------------------------- CV links
+   Every [data-cv-link] points at the CV for the current view and language:
+   Gamedev -> Unity, Software -> .NET. Links with data-cv-lang keep that
+   language (the PL / EN pair in the footer); the rest follow the site. */
 (function(){
   const links = document.querySelectorAll('[data-cv-link]');
   if(!links.length) return;
-  function syncCvLinks(lang){
+  const root = document.documentElement;
+  function syncCvLinks(){
+    const stack = root.getAttribute('data-variant') === 'software' ? 'NET' : 'Unity';
     links.forEach(a => {
-      a.href = a.href.replace(/CV_Tobiasz_Mazurek(_ENG)?\.pdf/, lang === 'en' ? 'CV_Tobiasz_Mazurek_ENG.pdf' : 'CV_Tobiasz_Mazurek.pdf');
+      const lang = (a.dataset.cvLang || root.lang) === 'en' ? 'EN' : 'PL';
+      const file = 'CV_Tobiasz_Mazurek_' + stack + '_' + lang + '.pdf';
+      a.href = a.href.replace(/CV_Tobiasz_Mazurek[^/]*\.pdf/, file);
+      const name = a.querySelector('[data-cv-name]');   // file name shown on the contact page
+      if(name) name.textContent = file;
     });
   }
-  document.addEventListener('langchange', e => syncCvLinks(e.detail.lang));
-  syncCvLinks(document.documentElement.lang);
+  document.addEventListener('langchange', syncCvLinks);
+  new MutationObserver(syncCvLinks).observe(root, { attributes:true, attributeFilter:['data-variant'] });
+  syncCvLinks();
 })();
 
 /* ------------------------------------------------------------ filters
