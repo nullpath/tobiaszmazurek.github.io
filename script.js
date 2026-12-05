@@ -848,8 +848,9 @@
    A card with <video class="card-preview"> (videos/<name>-preview.mp4) shows
    its image until the clip plays. With a mouse the clip restarts on hover and
    stops on leave; on touch screens it plays while at least 60% of the card is
-   visible and stops once the card leaves the screen. The file is fetched only
-   on the first hover / appearance (preload="none"); always muted. */
+   visible and stops once the card leaves the screen. With a mouse the clip is buffered
+   ahead of time (see warm-up below); on touch it is fetched on appearance.
+   Always muted. */
 (function(){
   const videos = [...document.querySelectorAll('.card-preview')];
   if(!videos.length) return;
@@ -866,6 +867,21 @@
       card.addEventListener('mouseenter', () => { v.currentTime = 0; play(v); });
       card.addEventListener('mouseleave', () => stop(v));
     });
+    // Warm-up: once the page has loaded, a clip starts buffering when its card
+    // gets near the screen, so the first hover plays at once instead of waiting
+    // for the download. Skipped when the visitor asked to save data.
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if(saveData || !('IntersectionObserver' in window)) return;
+    const warm = v => { if(v.preload === 'auto') return; v.preload = 'auto'; v.load(); };
+    const start = () => {
+      const near = new IntersectionObserver(entries => entries.forEach(e => {
+        if(!e.isIntersecting) return;
+        near.unobserve(e.target);
+        warm(e.target.querySelector('.card-preview'));
+      }), { rootMargin:'400px 0px' });
+      videos.forEach(v => near.observe(v.closest('.card')));
+    };
+    if(document.readyState === 'complete') start(); else window.addEventListener('load', start, { once:true });
     return;
   }
 
