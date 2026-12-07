@@ -8,14 +8,14 @@ projects.html                      ← PEŁNA lista 12 projektów, z filtrami Gr
 about.html                        ← osobna podstrona "O mnie" (3 bloki + testimoniale)
 career.html                       ← osobna podstrona "Kariera" (oś czasu + umiejętności)
 contact.html                       ← osobna podstrona "Kontakt" (hero + ta sama stopka-kontakt co wszędzie)
-styles.css                         ← jedyny arkusz stylów (współdzielony)
-script.js                          ← jedyny plik JS (współdzielony)
+css/styles.css                     ← jedyny arkusz stylów (współdzielony)
+js/script.js                       ← jedyny plik JS (współdzielony)
 portfolio/<slug>/index.html        ← 12 podstron projektów (pełny opis + galeria)
 images/                            ← zdjęcia projektów i "o mnie"
 images/icons/                      ← ikony SVG (okładka System tras, itp.)
-CV_Tobiasz_Mazurek.pdf
-CV_Tobiasz_Mazurek_ENG.pdf
-Referencje.pdf
+cv/CV_Tobiasz_Mazurek_<Unity|NET>_<PL|EN>.pdf   ← 4 wersje CV (wybierane wg widoku i języka)
+referencje/Referencje.pdf
+images/favicon/                    ← favicon.svg, favicon-32.png, apple-touch-icon.png
 ```
 
 Nawigacja w nagłówku ma 4 linki (każdy z małą ikonką SVG przed tekstem): **Projekty**
@@ -34,7 +34,7 @@ Simply Signals, QuickLoad, Indian Lumberjack (widok Gamedev) / System tras (wido
 Blade River. Karta z `data-for="gamedev"` / `data-for="software"` pokazuje się tylko w tym widoku. Żeby to zmienić, podmień który
 `<a class="card">` tam jest (treść skopiuj z `projects.html`, gdzie są wszystkie 12).
 
-Każda podstrona w `portfolio/<slug>/` linkuje do `../../styles.css`, `../../script.js`
+Każda podstrona w `portfolio/<slug>/` linkuje do `../../css/styles.css`, `../../js/script.js`
 i obrazków przez `../../images/...` - to zwykłe statyczne pliki HTML, zero build-stepu.
 
 **Ważne:** nagłówek (logo + nawigacja) i stopka (kontakt) są **zduplikowane** w każdym
@@ -93,7 +93,7 @@ na stronie głównej = wgraj plik pod tą samą nazwą do `images/`.
 
 ### Cache-busting
 
-Każdy lokalny plik w HTML (zdjęcia, wideo, `styles.css`, `script.js`) ma na końcu adresu
+Każdy lokalny plik w HTML (zdjęcia, wideo, `css/styles.css`, `js/script.js`) ma na końcu adresu
 ten sam numer wersji, np. `?v=8`. Gdy podmienisz zdjęcie lub wideo pod tą samą nazwą albo
 zmienisz CSS/JS, **zwiększ ten numer we wszystkich plikach HTML naraz** (`?v=8` → `?v=9`,
 np. przez "Zamień w plikach" w edytorze). Inaczej przeglądarki odwiedzających mogą pokazać
@@ -126,9 +126,9 @@ skopiowany HTML z powrotem do pliku.
 
 Każdy tekst, który ma wersję angielską, jest oznaczony w HTML atrybutem
 `data-i18n="klucz"` - polski tekst siedzi wprost w HTML, a angielskie tłumaczenia
-trzymane są w jednym miejscu: na początku pliku `script.js`, w obiekcie `EN`. Żeby
+trzymane są w jednym miejscu: na początku pliku `js/script.js`, w obiekcie `EN`. Żeby
 dodać/poprawić tłumaczenie: znajdź klucz w HTML-u (`data-i18n="..."`) i dopisz/zmień
-tę samą parę `'klucz': 'tekst po angielsku'` w `EN` w `script.js`. Jeśli klucza nie ma
+tę samą parę `'klucz': 'tekst po angielsku'` w `EN` w `js/script.js`. Jeśli klucza nie ma
 w `EN`, strona po prostu zostawi polski tekst przy przełączeniu na EN.
 
 ## Szybki checklist przed wgraniem nowego pliku

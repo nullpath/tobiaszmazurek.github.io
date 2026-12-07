@@ -907,7 +907,7 @@
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const script = document.querySelector('script[src*="script.js"]');
   if(!script || !window.fetch) return;
-  const images = new URL('images/', script.src);
+  const images = new URL('../images/', script.src);
   const slugOf = href => ((href || '').match(/portfolio\/([^/]+)\//) || [])[1];
   const play = v => { const p = v.play(); if(p) p.catch(() => {}); };
   const observer = 'IntersectionObserver' in window
