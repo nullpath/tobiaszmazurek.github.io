@@ -717,6 +717,7 @@ nav.primary-nav a.nav-contact-btn svg{ width:0.85rem; height:0.85rem; flex:none;
 }
 .btn-outline:hover{ border-color:var(--accent); }
 .btn-outline svg{ width:1rem; height:1rem; }
+.project-side .btn-outline{ width:fit-content; padding:0.65rem 1.1rem; }
 
 /* ---------------------------------------------------------------roadmap */
 .roadmap-strip{

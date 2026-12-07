@@ -77,7 +77,7 @@
 
     'card-teaser-quickload':'A tool that speeds up scene reloading in Unity.',
     'side-status-quickload':'Stable','side-focus-quickload':'Unity editor tooling',
-    'side-github-btn':'View on GitHub','side-code-btn':'Code on GitHub',
+    'side-github-btn':'View on GitHub','side-code-btn':'Code on GitHub','side-itch-btn':'Play on itch.io',
     'section-how':'How it works','code-you-write':'You write','code-gen-creates':'Generator creates',
 
     'hero-loc':'open to remote / relocation',
