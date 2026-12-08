@@ -13,7 +13,7 @@ js/script.js                       ← jedyny plik JS (współdzielony)
 portfolio/<slug>/index.html        ← 12 podstron projektów (pełny opis + galeria)
 images/                            ← zdjęcia projektów i "o mnie"
 images/icons/                      ← ikony SVG (okładka System tras, itp.)
-cv/CV_Tobiasz_Mazurek_<Unity|NET>_<PL|EN>.pdf   ← 4 wersje CV (wybierane wg widoku i języka)
+cv/<Unity|NET>/CV_Tobiasz_Mazurek_<PL|EN>.pdf   ← 4 wersje CV (wybierane wg widoku i języka)
 referencje/Referencje.pdf
 images/favicon/                    ← favicon.svg, favicon-32.png, apple-touch-icon.png
 ```

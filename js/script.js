@@ -347,8 +347,8 @@
     const stack = root.getAttribute('data-variant') === 'software' ? 'NET' : 'Unity';
     links.forEach(a => {
       const lang = (a.dataset.cvLang || root.lang) === 'en' ? 'EN' : 'PL';
-      const file = 'CV_Tobiasz_Mazurek_' + stack + '_' + lang + '.pdf';
-      a.href = a.href.replace(/CV_Tobiasz_Mazurek[^/]*\.pdf/, file);
+      const file = 'CV_Tobiasz_Mazurek_' + lang + '.pdf';   // cv/<Unity|NET>/CV_Tobiasz_Mazurek_<PL|EN>.pdf
+      a.href = a.href.replace(/(?:Unity|NET)\/CV_Tobiasz_Mazurek[^/]*\.pdf/, stack + '/' + file);
       const name = a.querySelector('[data-cv-name]');   // file name shown on the contact page
       if(name) name.textContent = file;
     });
