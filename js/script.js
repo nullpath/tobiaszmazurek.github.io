@@ -132,7 +132,7 @@
     'career-date-3':'11.2022 - 06.2023','career-title-3':'Dream Eater Interactive','career-meta-3':'Unity Developer · Oleśnica · remote',
     'career-desc-3':'I worked as a Unity programmer. I was responsible for the multiplayer layer: session management, matchmaking, and data sync between clients. I also designed and implemented enemy AI, including the decision logic driving their behavior toward the player. I built both systems from scratch, from architecture to a working implementation.',
     'career-date-4':'07.2024 - 04.2025','career-title-4':'New Ance Studios','career-meta-4':'Unity Developer · Warsaw · remote',
-    'career-desc-4':'I worked as a Unity programmer on a 2D pixel art battle royale, focusing on gameplay and multiplayer, working remotely with a team of programmers and artists.',
+    'career-desc-4':'As a Unity programmer, I built gameplay for a 2D pixel art battle royale, working closely with a team of programmers and artists.',
     'career-date-5':'04.2025 - 07.2026','career-title-5':'Radikate','career-meta-5':'Unity Developer · Warsaw · remote',
     'career-desc-5':'I worked as a programmer on <strong>Nerd Simulator</strong> and <strong>Mr Toilet</strong> - writing code from early prototypes through to finished features, and building custom inspectors to make the rest of the team’s work easier. Both games were released on Steam.',
     'career-date-6':'07.2026 - present','career-title-6':'Own game','career-meta-6':'Unity Developer · indie',
