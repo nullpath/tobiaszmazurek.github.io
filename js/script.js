@@ -722,24 +722,100 @@
    The switch in the header (and in the mobile menu) sets data-variant on
    <html>, remembers it for the tab and puts it in the URL (?for=gamedev)
    without a reload. On the home page the heading and the hero panels swap with
-   a short fade, and the Mr Toilet clip loads and plays only while Gamedev is
+   a short fade, and the game reel loads and plays only while Gamedev is
    shown (never with reduced motion). Other pages only keep the choice. */
 (function(){
   const buttons = [...document.querySelectorAll('.variant-toggle button')];
   if(!buttons.length) return;
   const root = document.documentElement, hero = document.querySelector('.hero-full');
   const fallback = buttons[0].dataset.variant;
-  const video = document.querySelector('.unity-stack video');
+  const reel = heroReel();
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer = null;
 
   function apply(v){
     root.setAttribute('data-variant', v);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === v)));
-    if(video){
-      if(v === 'gamedev' && !still){ video.preload = 'auto'; video.play().catch(() => {}); }
-      else video.pause();
+    if(reel){
+      if(v === 'gamedev' && !still) reel.play();
+      else reel.pause();
     }
+  }
+
+  /* The Game view cycles through the games shown on the page:
+     data-clips="slug|Name,..." -> videos/<slug>-preview.mp4, each for at most
+     MAX seconds, and the link follows the game on screen. A second video sits
+     on top so the next clip is loaded ahead and fades in over the last frame
+     instead of flashing black. Nothing past the first clip loads until the
+     reel first plays. */
+  function heroReel(){
+    const link = document.querySelector('.unity-stack .u-game');
+    const first = link && link.querySelector('video');
+    if(!first) return null;
+    const clips = (link.dataset.clips || '').split(',').filter(Boolean).map(c => {
+      const [slug, name] = c.split('|');
+      return { slug, name };
+    });
+    if(clips.length < 2){
+      return {
+        play(){ first.preload = 'auto'; first.play().catch(() => {}); },
+        pause(){ first.pause(); },
+        videos: [first]
+      };
+    }
+    const MAX = 8;
+    first.loop = false;
+    const back = first.cloneNode(false);
+    back.removeAttribute('poster');
+    back.classList.add('is-hidden');
+    first.after(back);
+    const videos = [first, back];
+    let cur = 0, idx = 0, active = false, switching = false, prepared = false;
+
+    function prepare(){
+      const v = videos[1 - cur];
+      v.preload = 'auto';
+      v.src = `videos/${clips[(idx + 1) % clips.length].slug}-preview.mp4`;
+      prepared = true;
+    }
+    function next(){
+      if(switching) return;
+      switching = true;
+      const v = videos[1 - cur], old = videos[cur];
+      v.addEventListener('playing', () => {
+        v.classList.remove('is-hidden');
+        old.classList.add('is-hidden');
+        cur = 1 - cur;
+        idx = (idx + 1) % clips.length;
+        const { slug, name } = clips[idx];
+        link.href = `portfolio/${slug}/`;
+        link.title = `Przejdź do projektu ${name}`;
+        link.setAttribute('aria-label', link.title);
+        switching = false;
+        // the old clip loads the one after once it has faded out
+        setTimeout(() => { old.pause(); prepare(); }, 450);
+      }, { once: true });
+      v.currentTime = 0;
+      if(active) v.play().catch(() => {});
+    }
+    videos.forEach(v => {
+      v.addEventListener('ended', () => { if(v === videos[cur]) next(); });
+      v.addEventListener('timeupdate', () => { if(v === videos[cur] && v.currentTime >= MAX) next(); });
+    });
+
+    return {
+      play(){
+        active = true;
+        first.preload = 'auto';
+        if(!prepared) prepare();
+        (switching ? videos[1 - cur] : videos[cur]).play().catch(() => {});
+      },
+      pause(){
+        active = false;
+        videos.forEach(v => v.pause());
+      },
+      videos
+    };
   }
 
   function choose(v){
@@ -760,9 +836,9 @@
 
   buttons.forEach(b => b.addEventListener('click', () => choose(b.dataset.variant)));
   // a play() issued before the clip could load may be dropped - retry once it can
-  if(video) video.addEventListener('canplay', () => {
-    if(root.getAttribute('data-variant') === 'gamedev' && !still && video.paused) video.play().catch(() => {});
-  });
+  if(reel) reel.videos.forEach(v => v.addEventListener('canplay', () => {
+    if(root.getAttribute('data-variant') === 'gamedev' && !still) reel.play();
+  }));
   apply(root.getAttribute('data-variant') || fallback);
 })();
 

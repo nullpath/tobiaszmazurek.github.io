@@ -1465,6 +1465,10 @@ a.contact-row:hover .contact-row-arrow{ color:var(--accent); transform:translate
 .u-screen{ position:relative; background:#000; }
 .u-screen video, .u-poster{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; }
 .u-poster{ display:none; }
+/* hero reel: the next clip waits stacked on top and fades in over the last one */
+.u-screen video{ transition:opacity .4s ease; }
+.u-screen video + video{ position:absolute; inset:0; height:100%; }
+.u-screen video.is-hidden{ opacity:0; }
 @media (prefers-reduced-motion: reduce){
   .u-screen video{ display:none; }
   .u-poster{ display:block; }
