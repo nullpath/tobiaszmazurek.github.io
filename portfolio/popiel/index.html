@@ -33,7 +33,7 @@
     document.documentElement.setAttribute('data-variant', list.indexOf(v) < 0 ? list[0] : v);
   })();
 </script>
-<link rel="stylesheet" href="../../css/styles.css?v=17">
+<link rel="stylesheet" href="../../css/styles.css?v=28">
 </head>
 <body>
 
@@ -128,41 +128,25 @@
   </div>
 </section>
 
-<footer class="site-footer" id="kontakt">
-  <div class="shell footer-grid">
-    <div class="footer-lead">
+<footer class="contact-footer" id="kontakt">
+  <div class="shell contact-footer-main">
+    <div class="contact-footer-lead">
       <p class="kicker"><span></span> <span data-i18n="contact-kicker">Kontakt</span></p>
       <h2 data-i18n="contact-h2">Szukasz developera C#<br>do zespołu?</h2>
       <p data-i18n="contact-p1">Porozmawiajmy o tym, co trzeba zbudować. Odpowiadam zwykle w ciągu 24h.</p>
       <a class="footer-email" href="mailto:tobiasz7182@gmail.com">tobiasz7182@gmail.com <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="footer-details">
-      <div>
-        <span class="label" data-i18n="contact-phone">Telefon</span>
-        <a href="tel:+48669030404">+48 669 030 404</a>
-      </div>
-      <div>
-        <span class="label" data-i18n="contact-location">Lokalizacja</span>
-        <span class="footer-text" data-i18n="contact-location-value">Poznań / zdalnie</span>
-      </div>
-      <div>
-        <span class="label" data-i18n="contact-discord">Discord</span>
-        <span class="footer-text">tobiasz8676</span>
-      </div>
-      <div>
-        <span class="label" data-i18n="contact-github-new">GitHub</span>
-        <a href="https://github.com/nullpath" target="_blank" rel="noopener">nullpath ↗</a>
-        <a href="https://github.com/nullpath/code-samples" target="_blank" rel="noopener"><span data-i18n="code-samples">Próbki kodu</span> ↗</a>
-      </div>
-      <div>
-        <span class="label">LinkedIn</span>
-        <a href="https://www.linkedin.com/in/tobiasz-mazurek-02b959260/" target="_blank" rel="noopener">Tobiasz Mazurek ↗</a>
-      </div>
-      <div>
-        <span class="label" data-i18n="contact-cv-refs">CV / Referencje</span>
-        <a href="../../cv/Unity/CV_Tobiasz_Mazurek_PL.pdf" target="_blank" rel="noopener" data-cv-link data-cv-lang="pl">CV (PL) ↓</a>
-        <a href="../../cv/Unity/CV_Tobiasz_Mazurek_EN.pdf" target="_blank" rel="noopener" data-cv-link data-cv-lang="en">CV (EN) ↓</a>
-        <a href="../../referencje/Referencje.pdf" target="_blank" rel="noopener" data-i18n="contact-reference">Referencja ↓</a>
+    <div class="hero-code contact-win">
+      <div class="hero-code-bar"><span></span><span></span><span></span><em>Contact.cs</em></div>
+      <div class="cw-rows">
+        <a class="cw-row" href="tel:+48669030404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="cw-key">Phone</span><span class="cw-val tk-st">"+48 669 030 404"</span><span class="cw-act" data-i18n="cw-call">zadzwoń ↗</span></a>
+        <a class="cw-row" href="https://www.linkedin.com/in/tobiasz-mazurek-02b959260/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="cw-key">LinkedIn</span><span class="cw-val tk-st">"Tobiasz Mazurek"</span><span class="cw-act" data-i18n="cw-open">otwórz ↗</span></a>
+        <a class="cw-row" href="https://github.com/nullpath" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span class="cw-key">GitHub</span><span class="cw-val tk-st">"nullpath"</span><span class="cw-act" data-i18n="cw-open">otwórz ↗</span></a>
+        <a class="cw-row" href="https://github.com/nullpath/code-samples" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span class="cw-key">CodeSamples</span><span class="cw-val tk-st">"code-samples"</span><span class="cw-act" data-i18n="cw-open">otwórz ↗</span></a>
+        <button class="cw-row" type="button" data-copy="tobiasz8676"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="cw-key">Discord</span><span class="cw-val tk-st" data-copy-label aria-live="polite">"tobiasz8676"</span><span class="cw-act" data-i18n="cw-copy">kopiuj ⧉</span></button>
+        <div class="cw-row is-split"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span class="cw-key">Cv</span><span class="cw-val"><a class="tk-st" href="../../cv/Unity/CV_Tobiasz_Mazurek_PL.pdf" target="_blank" rel="noopener" data-cv-link data-cv-lang="pl">"CV_PL.pdf"</a> <span class="tk-kw">|</span> <a class="tk-st" href="../../cv/Unity/CV_Tobiasz_Mazurek_EN.pdf" target="_blank" rel="noopener" data-cv-link data-cv-lang="en">"CV_EN.pdf"</a></span><span class="cw-act is-on">↓</span></div>
+        <a class="cw-row" href="../../referencje/Referencje.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="cw-key">References</span><span class="cw-val tk-st">"Referencje.pdf"</span><span class="cw-act" data-i18n="cw-get">pobierz ↓</span></a>
+        <div class="cw-row is-static"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="cw-key">OpenToWork</span><span class="cw-val"><span class="tk-ok">true</span> <span class="tk-cm">// <span data-i18n="contact-location-value">Poznań / zdalnie</span></span></span></div>
       </div>
     </div>
   </div>
@@ -172,6 +156,6 @@
   </div>
 </footer>
 
-<script src="../../js/script.js?v=22" defer></script>
+<script src="../../js/script.js?v=28" defer></script>
 </body>
 </html>

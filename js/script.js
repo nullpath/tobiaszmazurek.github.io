@@ -213,7 +213,8 @@
     'contact-p1':'Let’s talk about what needs building. I usually reply within 24h.',
     'contact-p2':'If you’d like to talk shop or just chat about game dev in general - I’m always up for it, and if you’re nearby, we might even grab a beer.',
     'contact-p3':'I also build sites like this on commission, and teach Unity one-on-one.',
-    'contact-reference':'Reference ↓','contact-cv-refs':'CV / References','contact-github-old-inline':'Tobiasz2817 (old account)',
+    'contact-reference':'Reference ↓','contact-cv-refs':'CV / References','contact-refs':'References',
+    'cw-copy':'copy ⧉','cw-call':'call ↗','cw-open':'open ↗','cw-get':'download ↓','contact-github-old-inline':'Tobiasz2817 (old account)',
     'contact-discord':'Discord',
     'contact-phone':'Phone','contact-location':'Location','contact-location-value':'Poznań / remote',
     'contact-github-new':'GitHub','contact-github-old':'GitHub (old)',
@@ -231,6 +232,10 @@
     'Zamknij':'Close',
     'Widok':'View','Widok: Software':'View: Software','Widok: Gamedev':'View: Gamedev',
     'Przejdź do projektu Mr Toilet':'Go to the Mr Toilet project',
+    'Przejdź do projektu Nerd Simulator':'Go to the Nerd Simulator project',
+    'Przejdź do projektu Indian Lumberjack':'Go to the Indian Lumberjack project',
+    'Przejdź do projektu Blade River':'Go to the Blade River project',
+    'Kopiuj adres e-mail':'Copy e-mail address',
     'Przejdź do kontaktu':'Go to contact',
     'Przejdź do projektu Simply Signals (Source Generator)':'Go to the Simply Signals project (Source Generator)',
     'Przejdź do sekcji Czym się zajmuję':'Go to the What I do section',
@@ -791,6 +796,7 @@
         link.href = `portfolio/${slug}/`;
         link.title = `Przejdź do projektu ${name}`;
         link.setAttribute('aria-label', link.title);
+        if(window.__i18n) window.__i18n.applyAttrs(root.lang, link.parentNode);
         switching = false;
         // the old clip loads the one after once it has faded out
         setTimeout(() => { old.pause(); prepare(); }, 450);
@@ -842,6 +848,34 @@
   apply(root.getAttribute('data-variant') || fallback);
 })();
 
+/* ------------------------------------------------------- copy buttons
+   [data-copy] puts its value on the clipboard and for a moment gets
+   .is-copied, and the text of its [data-copy-label] (if it has one) reads
+   "Skopiowano ✓" / "Copied ✓". Without clipboard access an e-mail address
+   falls back to opening mailto:. */
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    const label = btn.querySelector('[data-copy-label]');
+    let original = '', timer = null;
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.copy;
+      const copied = () => {
+        if(label && !btn.classList.contains('is-copied')){
+          original = label.textContent;
+          btn.style.minWidth = btn.offsetWidth + 'px';   // the shorter text must not shift the row
+        }
+        if(label) label.textContent = document.documentElement.lang === 'en' ? 'Copied ✓' : 'Skopiowano ✓';
+        btn.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(() => { if(label) label.textContent = original; btn.classList.remove('is-copied'); }, 1800);
+      };
+      const fallback = () => { if(value.includes('@')) location.href = 'mailto:' + value; };
+      if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(value).then(copied, fallback);
+      else fallback();
+    });
+  });
+})();
+
 /* ------------------------------------------------------- scroll reveal
    Content blocks get the reveal class from here rather than in every page's
    markup - if this script never runs, nothing is ever left hidden.
@@ -862,7 +896,7 @@
   ].join(', ');
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const items = [...document.querySelectorAll(auto)].filter(el => !el.closest('.hero, .site-footer'));
+  const items = [...document.querySelectorAll(auto)].filter(el => !el.closest('.hero, .site-footer, .contact-footer'));
   if(!items.length) return;
   items.forEach(el => el.classList.add('reveal'));
   const timers = new Map();
